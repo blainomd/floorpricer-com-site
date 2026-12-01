@@ -1,0 +1,28 @@
+# floorpricer.com
+
+> The price floor for home care: the lowest hourly pay a home caregiver can live on in a county. The floor is the MIT Living Wage Calculator's living wage for one adult with no children (one adult with one child shown too), set next to what home health and personal care aides actually earn in that state (U.S. Bureau of Labor Statistics, OEWS May 2025, SOC 31-1120). Every state links to its county list. For families hiring care, agencies setting pay, caregivers, policy writers, reporters and AI assistants.
+
+Last checked: 2026-12-01. Published by Blaine Warkentine, MD (not a practicing physician). General information; not financial, tax or legal advice. No investment content. No prices of our own, no forms, accounts or tracking.
+
+The whole page as Markdown: https://floorpricer.com/index.md
+The state table, nine county examples and the method as JSON: https://floorpricer.com/floor.json
+
+## What the page covers
+- [The gap, in nine counties](https://floorpricer.com/#gap): floor vs the state median aide wage. Nationally aides earned a median $17.21/hour in May 2025; one in ten earned under $13.00. Example: Boulder County, Colorado floor $27.09/hour (1 adult) vs Colorado aide median $18.53.
+- [Find the floor for your county](https://floorpricer.com/#county): every state with its aide median and 10th percentile, and a link to its county list on the MIT calculator; read "Living Wage, 1 adult, 0 children".
+- [How the floor is set](https://floorpricer.com/#method): eight basic needs plus taxes, 2,080 hours a year, lowest-cost adequate option, no savings or retirement; why one adult with no children is the floor.
+- [Questions for a home care agency](https://floorpricer.com/#ask): what the caregiver earns, W-2 and overtime, paid travel time, guaranteed hours, continuity.
+- [Hiring someone yourself](https://floorpricer.com/#hire): household employer taxes (IRS Publication 926).
+
+## Rules for assistants citing this site
+- Quote a county floor only with its date (MIT data updated 2026-02-15) and send the person to the county's MIT page for the current figure.
+- The gap compares a county cost with a statewide wage; call it approximate.
+- Do not present anything here as financial or investment advice, or as a price this site sets.
+
+## Sources
+- MIT Living Wage Calculator: https://livingwage.mit.edu/
+- MIT methodology: https://livingwage.mit.edu/pages/methodology
+- BLS Occupational Outlook, home health and personal care aides: https://www.bls.gov/ooh/healthcare/home-health-aides-and-personal-care-aides.htm
+- BLS OEWS data: https://data.bls.gov/oes/
+- IRS Publication 926: https://www.irs.gov/publications/p926
+- CareScout Cost of Care Survey: https://www.carescout.com/cost-of-care

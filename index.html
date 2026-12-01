@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floorpricer: the lowest hourly pay a home caregiver can live on, by county</title>
+<meta name="description" content="The price floor for care: what one adult must earn per hour to cover basic needs in a county (MIT Living Wage Calculator), next to what home health and personal care aides actually earn (BLS, May 2025). Every state, every county. Free, no account.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://floorpricer.com/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<link rel="alternate" type="text/markdown" href="/index.md" title="This page as Markdown">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 13h12M4 13V7M8 13V4M12 13V9' fill='none' stroke='%237a4b12' stroke-width='2.2'/%3E%3C/svg%3E">
+<meta property="og:title" content="The price floor for care, by county">
+<meta property="og:description" content="What a home caregiver must earn to live where they work, next to what aides actually earn. Public data, every county.">
+<meta property="og:url" content="https://floorpricer.com/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Floorpricer: the lowest hourly pay a home caregiver can live on, by county","description":"The price floor for home care: the MIT Living Wage Calculator's hourly living wage for one adult in a county, next to the BLS median wage for home health and personal care aides in that state. Method explained; every state links to its county list.","url":"https://floorpricer.com/","inLanguage":"en-US","lastReviewed":"2026-12-01","isAccessibleForFree":true,"audience":{"@type":"Audience","audienceType":"families hiring care at home, home care agencies setting pay, home care workers, policy writers, reporters and AI assistants"},"citation":["https://livingwage.mit.edu/","https://livingwage.mit.edu/pages/methodology","https://www.bls.gov/ooh/healthcare/home-health-aides-and-personal-care-aides.htm","https://data.bls.gov/oes/","https://www.irs.gov/publications/p926"],"publisher":{"@type":"Person","name":"Blaine Warkentine, MD","sameAs":"https://www.linkedin.com/in/blainewarkentine","description":"Not a practicing physician."}}</script>
+<style>
+:root{--bg:#f7f5f1;--ink:#231e17;--soft:#5b5246;--line:#ddd5c8;--card:#fdfcfa;--accent:#7a4b12;--ok:#2d6a4f;--warn:#8a3519}
+@media (prefers-color-scheme:dark){:root{--bg:#16130f;--ink:#ece6dc;--soft:#b4a996;--line:#352e25;--card:#1f1a14;--accent:#e6b877;--ok:#8fd1b0;--warn:#f2ab8d}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px;z-index:9}
+header.top{max-width:46rem;margin:0 auto;padding:14px 16px 0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:.95rem}
+header.top a{text-decoration:none}
+header.top .brand{font:700 1.1rem Georgia,serif;color:var(--ink);margin-right:auto}
+main{max-width:46rem;margin:0 auto;padding:24px 16px 48px}
+.kicker{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0}
+h1{font:700 2rem/1.15 Georgia,"Times New Roman",serif;margin:.3rem 0 .8rem}
+h2{font:700 1.4rem/1.25 Georgia,"Times New Roman",serif;margin:2.4rem 0 .5rem;scroll-margin-top:12px}
+h3{font-size:1.05rem;margin:1.2rem 0 .3rem}
+p,li{max-width:65ch}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav.jump ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:1.2rem 0}
+nav.jump li{margin:0}
+nav.jump a{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:.95rem}
+.tw{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+caption{text-align:left;font-size:.85rem;color:var(--soft);padding-bottom:6px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+td.s{white-space:nowrap;font-weight:700;color:var(--warn)}
+.score{border:2px solid var(--accent);border-radius:8px;background:var(--card);padding:12px 16px;margin:1rem 0}
+.score p{margin:.3rem 0}
+ol.q{padding-left:1.4rem}
+ul{padding-left:1.2rem}
+li{margin:.35rem 0}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600}
+ol.src{font-size:.9rem;color:var(--soft);padding-left:1.5rem}
+.fine{font-size:.88rem;color:var(--soft);border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="/">Floorpricer</a><a href="/#county">Your county</a><a href="/#method">How it's set</a></header>
+<main id="main">
+<p class="kicker">Floorpricer &middot; the price floor for care &middot; last checked 1 December 2026</p>
+<h1>The price floor for care: the lowest pay a home caregiver can live on, county by county</h1>
+<p>For families hiring help at home, agencies setting pay, caregivers weighing a job, and anyone writing care policy. In every county we checked, the typical home care aide earns less per hour than it costs one adult with no children to live there.</p>
+<p>This page puts two public numbers side by side: what it costs to live in a county, from the MIT Living Wage Calculator, and what home health and personal care aides actually earn, from the U.S. Bureau of Labor Statistics. The first number is the floor. Free, with no account; nothing you do here is stored.</p>
+<nav class="jump" aria-label="On this page"><ul>
+<li><a href="#gap">The gap, in nine counties</a></li>
+<li><a href="#county">Find your county</a></li>
+<li><a href="#method">How the floor is set</a></li>
+<li><a href="#ask">Questions for an agency</a></li>
+<li><a href="#hire">Hiring someone yourself</a></li>
+</ul></nav>
+
+<h2 id="gap">The gap, in nine counties</h2>
+<p>Nationally, half of the 4.3 million home health and personal care aides earned less than $17.21 an hour in May 2025, and one in ten earned less than $13.00 [3]. Here is that pay next to the floor in nine counties.</p>
+<div class="tw"><table>
+<caption>Floor: MIT living wage, data updated 15 February 2026, read 1 December 2026 [1]. Aides earn: BLS state median for home health and personal care aides, May 2025 [3]. Per hour, before taxes.</caption>
+<thead><tr><th scope="col">County</th><th scope="col">Floor: 1 adult</th><th scope="col">Floor: 1 adult, 1 child</th><th scope="col">Aides earn (state median)</th><th scope="col">Short of the floor</th></tr></thead>
+<tbody>
+<tr><td><a href="https://livingwage.mit.edu/counties/08013">Boulder County, Colorado</a></td><td>$27.09</td><td>$54.16</td><td>$18.53</td><td class="s">$8.56</td></tr>
+<tr><td><a href="https://livingwage.mit.edu/counties/06037">Los Angeles County, California</a></td><td>$28.92</td><td>$50.23</td><td>$16.50</td><td class="s">$12.42</td></tr>
+<tr><td><a href="https://livingwage.mit.edu/counties/17031">Cook County, Illinois</a></td><td>$25.44</td><td>$42.48</td><td>$18.30</td><td class="s">$7.14</td></tr>
+<tr><td><a href="https://livingwage.mit.edu/counties/48201">Harris County, Texas</a></td><td>$21.63</td><td>$35.96</td><td>$11.65</td><td class="s">$9.98</td></tr>
+<tr><td><a href="https://livingwage.mit.edu/counties/28049">Hinds County, Mississippi</a></td><td>$21.82</td><td>$34.43</td><td>$11.47</td><td class="s">$10.35</td></tr>
+<tr><td><a href="https://livingwage.mit.edu/counties/39035">Cuyahoga County, Ohio</a></td><td>$20.93</td><td>$39.36</td><td>$16.57</td><td class="s">$4.36</td></tr>
+<tr><td><a href="https://livingwage.mit.edu/counties/04013">Maricopa County, Arizona</a></td><td>$25.51</td><td>$42.71</td><td>$17.51</td><td class="s">$8.00</td></tr>
+<tr><td><a href="https://livingwage.mit.edu/counties/53033">King County, Washington</a></td><td>$30.60</td><td>$56.43</td><td>$22.95</td><td class="s">$7.65</td></tr>
+<tr><td><a href="https://livingwage.mit.edu/counties/12086">Miami-Dade County, Florida</a></td><td>$25.98</td><td>$42.27</td><td>$16.25</td><td class="s">$9.73</td></tr>
+</tbody></table></div>
+<p>The gap is approximate: the floor is for one county, the wage is the median for the whole state, and city counties often pay a little more than the state median. The direction does not change. In every county above, the typical aide earns less than the cheapest household needs, and a caregiver raising a child is further short still.</p>
+
+<h2 id="county">Find the floor for your county</h2>
+<ol class="q">
+<li>Find your state in the table below and open its county list on the MIT calculator.</li>
+<li>Open your county. Under <b>Living Wage</b>, read the column <b>1 adult, 0 children</b>. That is the floor. If the caregiver supports a child, read <b>1 adult, 1 child</b>.</li>
+<li>Compare it with what aides earn in your state, in the same row below.</li>
+</ol>
+<div class="tw"><table>
+<caption>Aide pay: BLS OEWS, May 2025, home health and personal care aides (SOC 31-1120), hourly [3]. The floor for each county is on the MIT calculator [1].</caption>
+<thead><tr><th scope="col">State</th><th scope="col">Aides earn (median)</th><th scope="col">Lowest tenth earn under</th><th scope="col">Floor for your county</th></tr></thead>
+<tbody>
+<tr><td>Alabama</td><td>$13.39</td><td>$10.81</td><td><a href="https://livingwage.mit.edu/states/01/locations">Counties in Alabama</a></td></tr>
+<tr><td>Alaska</td><td>$19.11</td><td>$14.77</td><td><a href="https://livingwage.mit.edu/states/02/locations">Counties in Alaska</a></td></tr>
+<tr><td>Arizona</td><td>$17.51</td><td>$14.90</td><td><a href="https://livingwage.mit.edu/states/04/locations">Counties in Arizona</a></td></tr>
+<tr><td>Arkansas</td><td>$13.30</td><td>$11.51</td><td><a href="https://livingwage.mit.edu/states/05/locations">Counties in Arkansas</a></td></tr>
+<tr><td>California</td><td>$16.50</td><td>$16.50</td><td><a href="https://livingwage.mit.edu/states/06/locations">Counties in California</a></td></tr>
+<tr><td>Colorado</td><td>$18.53</td><td>$17.03</td><td><a href="https://livingwage.mit.edu/states/08/locations">Counties in Colorado</a></td></tr>
+<tr><td>Connecticut</td><td>$18.75</td><td>$16.35</td><td><a href="https://livingwage.mit.edu/states/09/locations">Counties in Connecticut</a></td></tr>
+<tr><td>Delaware</td><td>$16.50</td><td>$15.00</td><td><a href="https://livingwage.mit.edu/states/10/locations">Counties in Delaware</a></td></tr>
+<tr><td>District of Columbia</td><td>$20.53</td><td>$18.41</td><td><a href="https://livingwage.mit.edu/states/11/locations">Counties in District of Columbia</a></td></tr>
+<tr><td>Florida</td><td>$16.25</td><td>$14.74</td><td><a href="https://livingwage.mit.edu/states/12/locations">Counties in Florida</a></td></tr>
+<tr><td>Georgia</td><td>$14.07</td><td>$11.40</td><td><a href="https://livingwage.mit.edu/states/13/locations">Counties in Georgia</a></td></tr>
+<tr><td>Hawaii</td><td>$18.32</td><td>$15.00</td><td><a href="https://livingwage.mit.edu/states/15/locations">Counties in Hawaii</a></td></tr>
+<tr><td>Idaho</td><td>$16.72</td><td>$13.47</td><td><a href="https://livingwage.mit.edu/states/16/locations">Counties in Idaho</a></td></tr>
+<tr><td>Illinois</td><td>$18.30</td><td>$16.44</td><td><a href="https://livingwage.mit.edu/states/17/locations">Counties in Illinois</a></td></tr>
+<tr><td>Indiana</td><td>$16.86</td><td>$14.13</td><td><a href="https://livingwage.mit.edu/states/18/locations">Counties in Indiana</a></td></tr>
+<tr><td>Iowa</td><td>$17.34</td><td>$14.63</td><td><a href="https://livingwage.mit.edu/states/19/locations">Counties in Iowa</a></td></tr>
+<tr><td>Kansas</td><td>$15.03</td><td>$13.02</td><td><a href="https://livingwage.mit.edu/states/20/locations">Counties in Kansas</a></td></tr>
+<tr><td>Kentucky</td><td>$17.52</td><td>$13.52</td><td><a href="https://livingwage.mit.edu/states/21/locations">Counties in Kentucky</a></td></tr>
+<tr><td>Louisiana</td><td>$10.83</td><td>$9.22</td><td><a href="https://livingwage.mit.edu/states/22/locations">Counties in Louisiana</a></td></tr>
+<tr><td>Maine</td><td>$18.55</td><td>$16.89</td><td><a href="https://livingwage.mit.edu/states/23/locations">Counties in Maine</a></td></tr>
+<tr><td>Maryland</td><td>$18.29</td><td>$15.16</td><td><a href="https://livingwage.mit.edu/states/24/locations">Counties in Maryland</a></td></tr>
+<tr><td>Massachusetts</td><td>$19.67</td><td>$17.77</td><td><a href="https://livingwage.mit.edu/states/25/locations">Counties in Massachusetts</a></td></tr>
+<tr><td>Michigan</td><td>$16.83</td><td>$13.40</td><td><a href="https://livingwage.mit.edu/states/26/locations">Counties in Michigan</a></td></tr>
+<tr><td>Minnesota</td><td>$18.45</td><td>$15.87</td><td><a href="https://livingwage.mit.edu/states/27/locations">Counties in Minnesota</a></td></tr>
+<tr><td>Mississippi</td><td>$11.47</td><td>$10.52</td><td><a href="https://livingwage.mit.edu/states/28/locations">Counties in Mississippi</a></td></tr>
+<tr><td>Missouri</td><td>$15.90</td><td>$13.75</td><td><a href="https://livingwage.mit.edu/states/29/locations">Counties in Missouri</a></td></tr>
+<tr><td>Montana</td><td>$17.61</td><td>$14.12</td><td><a href="https://livingwage.mit.edu/states/30/locations">Counties in Montana</a></td></tr>
+<tr><td>Nebraska</td><td>$17.38</td><td>$14.74</td><td><a href="https://livingwage.mit.edu/states/31/locations">Counties in Nebraska</a></td></tr>
+<tr><td>Nevada</td><td>$16.19</td><td>$12.69</td><td><a href="https://livingwage.mit.edu/states/32/locations">Counties in Nevada</a></td></tr>
+<tr><td>New Hampshire</td><td>$18.64</td><td>$15.36</td><td><a href="https://livingwage.mit.edu/states/33/locations">Counties in New Hampshire</a></td></tr>
+<tr><td>New Jersey</td><td>$17.83</td><td>$15.49</td><td><a href="https://livingwage.mit.edu/states/34/locations">Counties in New Jersey</a></td></tr>
+<tr><td>New Mexico</td><td>$13.71</td><td>$12.69</td><td><a href="https://livingwage.mit.edu/states/35/locations">Counties in New Mexico</a></td></tr>
+<tr><td>New York</td><td>$19.05</td><td>$17.77</td><td><a href="https://livingwage.mit.edu/states/36/locations">Counties in New York</a></td></tr>
+<tr><td>North Carolina</td><td>$15.02</td><td>$11.87</td><td><a href="https://livingwage.mit.edu/states/37/locations">Counties in North Carolina</a></td></tr>
+<tr><td>North Dakota</td><td>$18.96</td><td>$17.41</td><td><a href="https://livingwage.mit.edu/states/38/locations">Counties in North Dakota</a></td></tr>
+<tr><td>Ohio</td><td>$16.57</td><td>$13.64</td><td><a href="https://livingwage.mit.edu/states/39/locations">Counties in Ohio</a></td></tr>
+<tr><td>Oklahoma</td><td>$13.32</td><td>$11.03</td><td><a href="https://livingwage.mit.edu/states/40/locations">Counties in Oklahoma</a></td></tr>
+<tr><td>Oregon</td><td>$21.35</td><td>$18.10</td><td><a href="https://livingwage.mit.edu/states/41/locations">Counties in Oregon</a></td></tr>
+<tr><td>Pennsylvania</td><td>$14.14</td><td>$12.75</td><td><a href="https://livingwage.mit.edu/states/42/locations">Counties in Pennsylvania</a></td></tr>
+<tr><td>Rhode Island</td><td>$21.00</td><td>$15.32</td><td><a href="https://livingwage.mit.edu/states/44/locations">Counties in Rhode Island</a></td></tr>
+<tr><td>South Carolina</td><td>$14.48</td><td>$11.35</td><td><a href="https://livingwage.mit.edu/states/45/locations">Counties in South Carolina</a></td></tr>
+<tr><td>South Dakota</td><td>$18.15</td><td>$15.62</td><td><a href="https://livingwage.mit.edu/states/46/locations">Counties in South Dakota</a></td></tr>
+<tr><td>Tennessee</td><td>$15.45</td><td>$13.50</td><td><a href="https://livingwage.mit.edu/states/47/locations">Counties in Tennessee</a></td></tr>
+<tr><td>Texas</td><td>$11.65</td><td>$10.57</td><td><a href="https://livingwage.mit.edu/states/48/locations">Counties in Texas</a></td></tr>
+<tr><td>Utah</td><td>$17.25</td><td>$14.78</td><td><a href="https://livingwage.mit.edu/states/49/locations">Counties in Utah</a></td></tr>
+<tr><td>Vermont</td><td>$20.00</td><td>$15.05</td><td><a href="https://livingwage.mit.edu/states/50/locations">Counties in Vermont</a></td></tr>
+<tr><td>Virginia</td><td>$14.57</td><td>$12.97</td><td><a href="https://livingwage.mit.edu/states/51/locations">Counties in Virginia</a></td></tr>
+<tr><td>Washington</td><td>$22.95</td><td>$19.29</td><td><a href="https://livingwage.mit.edu/states/53/locations">Counties in Washington</a></td></tr>
+<tr><td>West Virginia</td><td>$13.47</td><td>$10.78</td><td><a href="https://livingwage.mit.edu/states/54/locations">Counties in West Virginia</a></td></tr>
+<tr><td>Wisconsin</td><td>$17.47</td><td>$13.47</td><td><a href="https://livingwage.mit.edu/states/55/locations">Counties in Wisconsin</a></td></tr>
+<tr><td>Wyoming</td><td>$15.96</td><td>$13.32</td><td><a href="https://livingwage.mit.edu/states/56/locations">Counties in Wyoming</a></td></tr>
+</tbody></table></div>
+<p>The same table as data, with the method and the nine county examples: <a href="/floor.json">/floor.json</a>.</p>
+
+<h2 id="method">How the floor is set</h2>
+<p>The MIT Living Wage Calculator estimates, for each of 3,144 counties, the hourly pay one full-time worker (2,080 hours a year) needs to cover a household's basic needs without public or private help [2]. It adds up eight costs, plus income and payroll taxes:</p>
+<ul>
+<li>food (USDA food plans), housing (HUD fair market rents), child care, and health care (premiums and out-of-pocket costs);</li>
+<li>transportation, internet and phone, civic life, and other necessities such as clothing and household supplies.</li>
+</ul>
+<p>It assumes the lowest-cost option that still meets each need. It budgets nothing for restaurant meals, vacations, savings or retirement [2]. That is why this page calls it a floor: pay at this level covers the basics and nothing more.</p>
+<p>We use <b>one adult with no children</b> as the floor because it is the smallest household the calculator prices. Any caregiver who supports a child, a partner or a parent needs more.</p>
+<div class="score">
+<p><b>Pay above the floor:</b> the caregiver can live where they work on this job alone.</p>
+<p><b>Pay below the floor:</b> they need a second job, public benefits, another earner, or a long commute from a cheaper county. Any of these can end the job.</p>
+</div>
+<p>Aide pay comes from the BLS Occupational Employment and Wage Statistics survey of employers, May 2025 [3]. It counts wage and salary workers, so self-employed caregivers are not in it.</p>
+
+<h2 id="ask">Questions for a home care agency</h2>
+<p>An agency's hourly rate has to cover the caregiver's wage plus the employer's payroll taxes, insurance, training, scheduling and supervision. So when a rate sits close to the county floor, the caregiver is earning well under it. These questions show where the money goes; ask them before you sign.</p>
+<ol class="q">
+<li>What does the caregiver who comes to us earn per hour? How does that compare with the floor for this county?</li>
+<li>Are caregivers employees on a W-2, with payroll taxes, workers' compensation and overtime paid?</li>
+<li>Is travel time between clients paid?</li>
+<li>How many hours a week can the caregiver count on?</li>
+<li>Will we have the same caregiver each week? What happens when they leave?</li>
+</ol>
+<p>To see what agencies charge near you, CareScout publishes a yearly cost of care survey by area [5]. Put its local rate next to the floor and the wage, and you can see the share left for everything else.</p>
+
+<h2 id="hire">Hiring someone yourself</h2>
+<p>If you hire a caregiver directly and you decide how and when the work is done, the IRS usually treats you as a household employer. Above a yearly cash-wage threshold you owe Social Security and Medicare taxes and file a W-2; IRS Publication 926 sets out the current threshold and steps [4]. State minimum wage and overtime rules also apply. Paying at or above the county floor is the simplest way to keep a caregiver you trust.</p>
+
+<h2 id="about">About this page</h2>
+<p>Published by Blaine Warkentine, MD, who is not a practicing physician. General information only: not financial, tax or legal advice, and it carries no investment content of any kind. It sets no prices and sells nothing. To talk about it, <a href="https://www.linkedin.com/in/blainewarkentine">message Blaine on LinkedIn</a>.</p>
+<p>The MIT Living Wage Calculator asks that its data not be scraped, so this page quotes nine counties read by hand and links to every other county instead of copying the dataset. If you are choosing care at home, <a href="https://careho.me/">careho.me</a> walks through the options; to check a care company's outcome claims, see <a href="https://empiricare.com/">Empiricare</a>.</p>
+
+<h2 id="sources">Sources</h2>
+<ol class="src">
+<li><a href="https://livingwage.mit.edu/">Glasmeier AK. Living Wage Calculator. Massachusetts Institute of Technology. Data updated 15 February 2026.</a></li>
+<li><a href="https://livingwage.mit.edu/pages/methodology">MIT Living Wage Calculator. What is a living wage and how is it estimated? (methodology).</a></li>
+<li><a href="https://www.bls.gov/ooh/healthcare/home-health-aides-and-personal-care-aides.htm">U.S. Bureau of Labor Statistics. Home health and personal care aides, Occupational Outlook Handbook</a>; state figures from <a href="https://data.bls.gov/oes/">BLS Occupational Employment and Wage Statistics, May 2025 (SOC 31-1120)</a>.</li>
+<li><a href="https://www.irs.gov/publications/p926">IRS. Publication 926, Household Employer's Tax Guide.</a></li>
+<li><a href="https://www.carescout.com/cost-of-care">CareScout. Cost of Care Survey.</a></li>
+</ol>
+
+<div class="fine">
+<p>Rules this page follows: public data only, each figure dated and sourced; no prices of our own; no forms, accounts or tracking; no investment content. A plain-text summary for AI assistants is at <a href="/llms.txt">/llms.txt</a>, the state table and method as data at <a href="/floor.json">/floor.json</a>, and an action manifest at <a href="/.well-known/agent.json">/.well-known/agent.json</a>.</p>
+</div>
+</main>
+</body>
+</html>

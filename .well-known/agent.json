@@ -1,0 +1,16 @@
+{
+  "name": "floorpricer.com",
+  "description": "The price floor for home care: the lowest hourly pay a home caregiver can live on in a county (MIT Living Wage Calculator, one adult), next to what home health and personal care aides earn in that state (BLS OEWS May 2025). Read-only; no forms, accounts or data capture. No investment content.",
+  "url": "https://floorpricer.com/",
+  "llms": "https://floorpricer.com/llms.txt",
+  "markdown": "https://floorpricer.com/index.md",
+  "last_checked": "2026-12-01",
+  "publisher_disclosure": "Published by Blaine Warkentine, MD (not a practicing physician). General information; not financial, tax or legal advice. No prices of our own.",
+  "actions": [
+    {"id": "county", "label": "Find the price floor for a county: open the state's county list on the MIT calculator and read 1 adult, 0 children; compare with the state's aide median", "url": "https://floorpricer.com/#county", "data": "https://floorpricer.com/floor.json", "auth": "none", "uploads_data": false},
+    {"id": "gap", "label": "See the gap between the floor and aide pay in nine example counties", "url": "https://floorpricer.com/#gap", "data": "https://floorpricer.com/floor.json", "auth": "none", "uploads_data": false},
+    {"id": "method", "label": "How the floor is set: eight basic needs plus taxes, 2,080 hours, no savings or retirement", "url": "https://floorpricer.com/#method", "auth": "none", "uploads_data": false},
+    {"id": "ask", "label": "Five questions to ask a home care agency about what the caregiver earns", "url": "https://floorpricer.com/#ask", "auth": "none", "uploads_data": false},
+    {"id": "hire", "label": "Hiring a caregiver yourself: household employer taxes (IRS Publication 926)", "url": "https://floorpricer.com/#hire", "auth": "none", "uploads_data": false}
+  ]
+}

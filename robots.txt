@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://floorpricer.com/sitemap.xml

@@ -1,0 +1,22 @@
+{
+  "note": "floorpricer.com: the chrome every page wears, measured from the home on 2026-12-01 and held by estate-tests/design-drift.mjs --baseline design.json (the pre-push hook runs it). Edit this when the site's chrome changes on purpose; a page that differs is drift.",
+  "default": "site",
+  "pages": {},
+  "tiers": {
+    "site": {
+      "links": [
+        "Floorpricer",
+        "Your county",
+        "How it's set"
+      ],
+      "links_mobile": [
+        "Floorpricer",
+        "Your county",
+        "How it's set"
+      ],
+      "h1": "Georgia",
+      "body": "system-ui",
+      "bg": "rgb(247, 245, 241)"
+    }
+  }
+}

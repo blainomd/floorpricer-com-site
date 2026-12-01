@@ -1,0 +1,470 @@
+{
+ "name": "Floorpricer: the price floor for home care, by county",
+ "url": "https://floorpricer.com/",
+ "last_checked": "2026-12-01",
+ "definition": "The floor is the MIT Living Wage Calculator's hourly living wage for one adult with no children in a county: the lowest full-time hourly pay (2,080 hours a year) that covers that county's basic needs and taxes for the smallest household. One adult with one child is shown as a second floor.",
+ "how_to_use": "Open counties_url for the state, pick the county, and read 'Living Wage' under 1 adult, 0 children. Compare it with aide_median_hourly for the same state.",
+ "sources": {
+  "floor": {
+   "name": "MIT Living Wage Calculator (Glasmeier, Massachusetts Institute of Technology), data updated 2026-02-15",
+   "url": "https://livingwage.mit.edu/",
+   "method": "https://livingwage.mit.edu/pages/methodology",
+   "note": "MIT asks that its data not be scraped; this file links to each state's county list and quotes nine counties read by hand on 2026-12-01."
+  },
+  "aide_wages": {
+   "name": "U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics (OEWS), May 2025, home health and personal care aides (SOC 31-1120)",
+   "url": "https://data.bls.gov/oes/",
+   "series_pattern": "OEUS{state FIPS}00000000000311120{08 median hourly | 06 10th percentile hourly}"
+  }
+ },
+ "national": {
+  "aide_median_hourly": 17.21,
+  "aide_mean_hourly": 17.36,
+  "aide_10th_percentile_hourly": 13.0,
+  "employment": 4305810,
+  "period": "May 2025"
+ },
+ "examples": [
+  {
+   "fips": "08013",
+   "county": "Boulder County, Colorado",
+   "floor_1_adult": 27.09,
+   "floor_1_adult_1_child": 54.16,
+   "state_aide_median": 18.53,
+   "short_per_hour": 8.56,
+   "mit_url": "https://livingwage.mit.edu/counties/08013"
+  },
+  {
+   "fips": "06037",
+   "county": "Los Angeles County, California",
+   "floor_1_adult": 28.92,
+   "floor_1_adult_1_child": 50.23,
+   "state_aide_median": 16.5,
+   "short_per_hour": 12.42,
+   "mit_url": "https://livingwage.mit.edu/counties/06037"
+  },
+  {
+   "fips": "17031",
+   "county": "Cook County, Illinois",
+   "floor_1_adult": 25.44,
+   "floor_1_adult_1_child": 42.48,
+   "state_aide_median": 18.3,
+   "short_per_hour": 7.14,
+   "mit_url": "https://livingwage.mit.edu/counties/17031"
+  },
+  {
+   "fips": "48201",
+   "county": "Harris County, Texas",
+   "floor_1_adult": 21.63,
+   "floor_1_adult_1_child": 35.96,
+   "state_aide_median": 11.65,
+   "short_per_hour": 9.98,
+   "mit_url": "https://livingwage.mit.edu/counties/48201"
+  },
+  {
+   "fips": "28049",
+   "county": "Hinds County, Mississippi",
+   "floor_1_adult": 21.82,
+   "floor_1_adult_1_child": 34.43,
+   "state_aide_median": 11.47,
+   "short_per_hour": 10.35,
+   "mit_url": "https://livingwage.mit.edu/counties/28049"
+  },
+  {
+   "fips": "39035",
+   "county": "Cuyahoga County, Ohio",
+   "floor_1_adult": 20.93,
+   "floor_1_adult_1_child": 39.36,
+   "state_aide_median": 16.57,
+   "short_per_hour": 4.36,
+   "mit_url": "https://livingwage.mit.edu/counties/39035"
+  },
+  {
+   "fips": "04013",
+   "county": "Maricopa County, Arizona",
+   "floor_1_adult": 25.51,
+   "floor_1_adult_1_child": 42.71,
+   "state_aide_median": 17.51,
+   "short_per_hour": 8.0,
+   "mit_url": "https://livingwage.mit.edu/counties/04013"
+  },
+  {
+   "fips": "53033",
+   "county": "King County, Washington",
+   "floor_1_adult": 30.6,
+   "floor_1_adult_1_child": 56.43,
+   "state_aide_median": 22.95,
+   "short_per_hour": 7.65,
+   "mit_url": "https://livingwage.mit.edu/counties/53033"
+  },
+  {
+   "fips": "12086",
+   "county": "Miami-Dade County, Florida",
+   "floor_1_adult": 25.98,
+   "floor_1_adult_1_child": 42.27,
+   "state_aide_median": 16.25,
+   "short_per_hour": 9.73,
+   "mit_url": "https://livingwage.mit.edu/counties/12086"
+  }
+ ],
+ "states": [
+  {
+   "fips": "01",
+   "state": "Alabama",
+   "aide_median_hourly": 13.39,
+   "aide_10th_percentile_hourly": 10.81,
+   "counties_url": "https://livingwage.mit.edu/states/01/locations"
+  },
+  {
+   "fips": "02",
+   "state": "Alaska",
+   "aide_median_hourly": 19.11,
+   "aide_10th_percentile_hourly": 14.77,
+   "counties_url": "https://livingwage.mit.edu/states/02/locations"
+  },
+  {
+   "fips": "04",
+   "state": "Arizona",
+   "aide_median_hourly": 17.51,
+   "aide_10th_percentile_hourly": 14.9,
+   "counties_url": "https://livingwage.mit.edu/states/04/locations"
+  },
+  {
+   "fips": "05",
+   "state": "Arkansas",
+   "aide_median_hourly": 13.3,
+   "aide_10th_percentile_hourly": 11.51,
+   "counties_url": "https://livingwage.mit.edu/states/05/locations"
+  },
+  {
+   "fips": "06",
+   "state": "California",
+   "aide_median_hourly": 16.5,
+   "aide_10th_percentile_hourly": 16.5,
+   "counties_url": "https://livingwage.mit.edu/states/06/locations"
+  },
+  {
+   "fips": "08",
+   "state": "Colorado",
+   "aide_median_hourly": 18.53,
+   "aide_10th_percentile_hourly": 17.03,
+   "counties_url": "https://livingwage.mit.edu/states/08/locations"
+  },
+  {
+   "fips": "09",
+   "state": "Connecticut",
+   "aide_median_hourly": 18.75,
+   "aide_10th_percentile_hourly": 16.35,
+   "counties_url": "https://livingwage.mit.edu/states/09/locations"
+  },
+  {
+   "fips": "10",
+   "state": "Delaware",
+   "aide_median_hourly": 16.5,
+   "aide_10th_percentile_hourly": 15.0,
+   "counties_url": "https://livingwage.mit.edu/states/10/locations"
+  },
+  {
+   "fips": "11",
+   "state": "District of Columbia",
+   "aide_median_hourly": 20.53,
+   "aide_10th_percentile_hourly": 18.41,
+   "counties_url": "https://livingwage.mit.edu/states/11/locations"
+  },
+  {
+   "fips": "12",
+   "state": "Florida",
+   "aide_median_hourly": 16.25,
+   "aide_10th_percentile_hourly": 14.74,
+   "counties_url": "https://livingwage.mit.edu/states/12/locations"
+  },
+  {
+   "fips": "13",
+   "state": "Georgia",
+   "aide_median_hourly": 14.07,
+   "aide_10th_percentile_hourly": 11.4,
+   "counties_url": "https://livingwage.mit.edu/states/13/locations"
+  },
+  {
+   "fips": "15",
+   "state": "Hawaii",
+   "aide_median_hourly": 18.32,
+   "aide_10th_percentile_hourly": 15.0,
+   "counties_url": "https://livingwage.mit.edu/states/15/locations"
+  },
+  {
+   "fips": "16",
+   "state": "Idaho",
+   "aide_median_hourly": 16.72,
+   "aide_10th_percentile_hourly": 13.47,
+   "counties_url": "https://livingwage.mit.edu/states/16/locations"
+  },
+  {
+   "fips": "17",
+   "state": "Illinois",
+   "aide_median_hourly": 18.3,
+   "aide_10th_percentile_hourly": 16.44,
+   "counties_url": "https://livingwage.mit.edu/states/17/locations"
+  },
+  {
+   "fips": "18",
+   "state": "Indiana",
+   "aide_median_hourly": 16.86,
+   "aide_10th_percentile_hourly": 14.13,
+   "counties_url": "https://livingwage.mit.edu/states/18/locations"
+  },
+  {
+   "fips": "19",
+   "state": "Iowa",
+   "aide_median_hourly": 17.34,
+   "aide_10th_percentile_hourly": 14.63,
+   "counties_url": "https://livingwage.mit.edu/states/19/locations"
+  },
+  {
+   "fips": "20",
+   "state": "Kansas",
+   "aide_median_hourly": 15.03,
+   "aide_10th_percentile_hourly": 13.02,
+   "counties_url": "https://livingwage.mit.edu/states/20/locations"
+  },
+  {
+   "fips": "21",
+   "state": "Kentucky",
+   "aide_median_hourly": 17.52,
+   "aide_10th_percentile_hourly": 13.52,
+   "counties_url": "https://livingwage.mit.edu/states/21/locations"
+  },
+  {
+   "fips": "22",
+   "state": "Louisiana",
+   "aide_median_hourly": 10.83,
+   "aide_10th_percentile_hourly": 9.22,
+   "counties_url": "https://livingwage.mit.edu/states/22/locations"
+  },
+  {
+   "fips": "23",
+   "state": "Maine",
+   "aide_median_hourly": 18.55,
+   "aide_10th_percentile_hourly": 16.89,
+   "counties_url": "https://livingwage.mit.edu/states/23/locations"
+  },
+  {
+   "fips": "24",
+   "state": "Maryland",
+   "aide_median_hourly": 18.29,
+   "aide_10th_percentile_hourly": 15.16,
+   "counties_url": "https://livingwage.mit.edu/states/24/locations"
+  },
+  {
+   "fips": "25",
+   "state": "Massachusetts",
+   "aide_median_hourly": 19.67,
+   "aide_10th_percentile_hourly": 17.77,
+   "counties_url": "https://livingwage.mit.edu/states/25/locations"
+  },
+  {
+   "fips": "26",
+   "state": "Michigan",
+   "aide_median_hourly": 16.83,
+   "aide_10th_percentile_hourly": 13.4,
+   "counties_url": "https://livingwage.mit.edu/states/26/locations"
+  },
+  {
+   "fips": "27",
+   "state": "Minnesota",
+   "aide_median_hourly": 18.45,
+   "aide_10th_percentile_hourly": 15.87,
+   "counties_url": "https://livingwage.mit.edu/states/27/locations"
+  },
+  {
+   "fips": "28",
+   "state": "Mississippi",
+   "aide_median_hourly": 11.47,
+   "aide_10th_percentile_hourly": 10.52,
+   "counties_url": "https://livingwage.mit.edu/states/28/locations"
+  },
+  {
+   "fips": "29",
+   "state": "Missouri",
+   "aide_median_hourly": 15.9,
+   "aide_10th_percentile_hourly": 13.75,
+   "counties_url": "https://livingwage.mit.edu/states/29/locations"
+  },
+  {
+   "fips": "30",
+   "state": "Montana",
+   "aide_median_hourly": 17.61,
+   "aide_10th_percentile_hourly": 14.12,
+   "counties_url": "https://livingwage.mit.edu/states/30/locations"
+  },
+  {
+   "fips": "31",
+   "state": "Nebraska",
+   "aide_median_hourly": 17.38,
+   "aide_10th_percentile_hourly": 14.74,
+   "counties_url": "https://livingwage.mit.edu/states/31/locations"
+  },
+  {
+   "fips": "32",
+   "state": "Nevada",
+   "aide_median_hourly": 16.19,
+   "aide_10th_percentile_hourly": 12.69,
+   "counties_url": "https://livingwage.mit.edu/states/32/locations"
+  },
+  {
+   "fips": "33",
+   "state": "New Hampshire",
+   "aide_median_hourly": 18.64,
+   "aide_10th_percentile_hourly": 15.36,
+   "counties_url": "https://livingwage.mit.edu/states/33/locations"
+  },
+  {
+   "fips": "34",
+   "state": "New Jersey",
+   "aide_median_hourly": 17.83,
+   "aide_10th_percentile_hourly": 15.49,
+   "counties_url": "https://livingwage.mit.edu/states/34/locations"
+  },
+  {
+   "fips": "35",
+   "state": "New Mexico",
+   "aide_median_hourly": 13.71,
+   "aide_10th_percentile_hourly": 12.69,
+   "counties_url": "https://livingwage.mit.edu/states/35/locations"
+  },
+  {
+   "fips": "36",
+   "state": "New York",
+   "aide_median_hourly": 19.05,
+   "aide_10th_percentile_hourly": 17.77,
+   "counties_url": "https://livingwage.mit.edu/states/36/locations"
+  },
+  {
+   "fips": "37",
+   "state": "North Carolina",
+   "aide_median_hourly": 15.02,
+   "aide_10th_percentile_hourly": 11.87,
+   "counties_url": "https://livingwage.mit.edu/states/37/locations"
+  },
+  {
+   "fips": "38",
+   "state": "North Dakota",
+   "aide_median_hourly": 18.96,
+   "aide_10th_percentile_hourly": 17.41,
+   "counties_url": "https://livingwage.mit.edu/states/38/locations"
+  },
+  {
+   "fips": "39",
+   "state": "Ohio",
+   "aide_median_hourly": 16.57,
+   "aide_10th_percentile_hourly": 13.64,
+   "counties_url": "https://livingwage.mit.edu/states/39/locations"
+  },
+  {
+   "fips": "40",
+   "state": "Oklahoma",
+   "aide_median_hourly": 13.32,
+   "aide_10th_percentile_hourly": 11.03,
+   "counties_url": "https://livingwage.mit.edu/states/40/locations"
+  },
+  {
+   "fips": "41",
+   "state": "Oregon",
+   "aide_median_hourly": 21.35,
+   "aide_10th_percentile_hourly": 18.1,
+   "counties_url": "https://livingwage.mit.edu/states/41/locations"
+  },
+  {
+   "fips": "42",
+   "state": "Pennsylvania",
+   "aide_median_hourly": 14.14,
+   "aide_10th_percentile_hourly": 12.75,
+   "counties_url": "https://livingwage.mit.edu/states/42/locations"
+  },
+  {
+   "fips": "44",
+   "state": "Rhode Island",
+   "aide_median_hourly": 21.0,
+   "aide_10th_percentile_hourly": 15.32,
+   "counties_url": "https://livingwage.mit.edu/states/44/locations"
+  },
+  {
+   "fips": "45",
+   "state": "South Carolina",
+   "aide_median_hourly": 14.48,
+   "aide_10th_percentile_hourly": 11.35,
+   "counties_url": "https://livingwage.mit.edu/states/45/locations"
+  },
+  {
+   "fips": "46",
+   "state": "South Dakota",
+   "aide_median_hourly": 18.15,
+   "aide_10th_percentile_hourly": 15.62,
+   "counties_url": "https://livingwage.mit.edu/states/46/locations"
+  },
+  {
+   "fips": "47",
+   "state": "Tennessee",
+   "aide_median_hourly": 15.45,
+   "aide_10th_percentile_hourly": 13.5,
+   "counties_url": "https://livingwage.mit.edu/states/47/locations"
+  },
+  {
+   "fips": "48",
+   "state": "Texas",
+   "aide_median_hourly": 11.65,
+   "aide_10th_percentile_hourly": 10.57,
+   "counties_url": "https://livingwage.mit.edu/states/48/locations"
+  },
+  {
+   "fips": "49",
+   "state": "Utah",
+   "aide_median_hourly": 17.25,
+   "aide_10th_percentile_hourly": 14.78,
+   "counties_url": "https://livingwage.mit.edu/states/49/locations"
+  },
+  {
+   "fips": "50",
+   "state": "Vermont",
+   "aide_median_hourly": 20.0,
+   "aide_10th_percentile_hourly": 15.05,
+   "counties_url": "https://livingwage.mit.edu/states/50/locations"
+  },
+  {
+   "fips": "51",
+   "state": "Virginia",
+   "aide_median_hourly": 14.57,
+   "aide_10th_percentile_hourly": 12.97,
+   "counties_url": "https://livingwage.mit.edu/states/51/locations"
+  },
+  {
+   "fips": "53",
+   "state": "Washington",
+   "aide_median_hourly": 22.95,
+   "aide_10th_percentile_hourly": 19.29,
+   "counties_url": "https://livingwage.mit.edu/states/53/locations"
+  },
+  {
+   "fips": "54",
+   "state": "West Virginia",
+   "aide_median_hourly": 13.47,
+   "aide_10th_percentile_hourly": 10.78,
+   "counties_url": "https://livingwage.mit.edu/states/54/locations"
+  },
+  {
+   "fips": "55",
+   "state": "Wisconsin",
+   "aide_median_hourly": 17.47,
+   "aide_10th_percentile_hourly": 13.47,
+   "counties_url": "https://livingwage.mit.edu/states/55/locations"
+  },
+  {
+   "fips": "56",
+   "state": "Wyoming",
+   "aide_median_hourly": 15.96,
+   "aide_10th_percentile_hourly": 13.32,
+   "counties_url": "https://livingwage.mit.edu/states/56/locations"
+  }
+ ],
+ "limits": "A county living cost is compared with a statewide wage, so each gap is approximate. Not financial or legal advice. No investment content. No prices of our own."
+}
