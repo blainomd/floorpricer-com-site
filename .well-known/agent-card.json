@@ -1,0 +1,117 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "floorpricer.com",
+ "description": "The price floor for home care: the lowest hourly pay a home caregiver can live on in a county (MIT Living Wage Calculator, one adult), next to what home health and personal care aides earn in that state (BLS OEWS May 2025). Read-only; no forms, accounts or data capture. No investment content.",
+ "url": "https://estate-a2a-evp2i5s5hq-uc.a.run.app/floorpricer.com/a2a",
+ "preferredTransport": "JSONRPC",
+ "version": "1.0.0",
+ "provider": {
+  "organization": "floorpricer.com",
+  "url": "https://floorpricer.com"
+ },
+ "documentationUrl": "https://floorpricer.com/llms.txt",
+ "capabilities": {
+  "streaming": false,
+  "pushNotifications": false,
+  "stateTransitionHistory": false
+ },
+ "defaultInputModes": [
+  "text/plain"
+ ],
+ "defaultOutputModes": [
+  "text/plain",
+  "application/json"
+ ],
+ "skills": [
+  {
+   "id": "county",
+   "name": "Find the price floor for a county",
+   "description": "Find the price floor for a county: open the state's county list on the MIT calculator and read 1 adult, 0 children; compare with the state's aide median",
+   "tags": [
+    "floorpricer.com"
+   ],
+   "examples": [
+    "Find the price floor for a county: open the state's county list on the MIT calculator and read 1 adult, 0 children; compare with the state's aide median"
+   ],
+   "inputModes": [
+    "text/plain"
+   ],
+   "outputModes": [
+    "text/plain",
+    "application/json"
+   ]
+  },
+  {
+   "id": "gap",
+   "name": "See the gap between the floor and aide pay in nine example…",
+   "description": "See the gap between the floor and aide pay in nine example counties",
+   "tags": [
+    "floorpricer.com"
+   ],
+   "examples": [
+    "See the gap between the floor and aide pay in nine example counties"
+   ],
+   "inputModes": [
+    "text/plain"
+   ],
+   "outputModes": [
+    "text/plain",
+    "application/json"
+   ]
+  },
+  {
+   "id": "method",
+   "name": "How the floor is set",
+   "description": "How the floor is set: eight basic needs plus taxes, 2,080 hours, no savings or retirement",
+   "tags": [
+    "floorpricer.com"
+   ],
+   "examples": [
+    "How the floor is set: eight basic needs plus taxes, 2,080 hours, no savings or retirement"
+   ],
+   "inputModes": [
+    "text/plain"
+   ],
+   "outputModes": [
+    "text/plain",
+    "application/json"
+   ]
+  },
+  {
+   "id": "ask",
+   "name": "Five questions to ask a home care agency about what the car…",
+   "description": "Five questions to ask a home care agency about what the caregiver earns",
+   "tags": [
+    "floorpricer.com"
+   ],
+   "examples": [
+    "Five questions to ask a home care agency about what the caregiver earns"
+   ],
+   "inputModes": [
+    "text/plain"
+   ],
+   "outputModes": [
+    "text/plain",
+    "application/json"
+   ]
+  },
+  {
+   "id": "hire",
+   "name": "Hiring a caregiver yourself",
+   "description": "Hiring a caregiver yourself: household employer taxes (IRS Publication 926)",
+   "tags": [
+    "floorpricer.com"
+   ],
+   "examples": [
+    "Hiring a caregiver yourself: household employer taxes (IRS Publication 926)"
+   ],
+   "inputModes": [
+    "text/plain"
+   ],
+   "outputModes": [
+    "text/plain",
+    "application/json"
+   ]
+  }
+ ]
+}
