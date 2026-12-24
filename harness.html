@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The FloorPricer Harness: Prompts and House Rules</title>
+<meta name="description" content="House rules and copy-and-paste prompts for using Claude to check a practice-money trading account. No keys, no connection to a brokerage, no orders.">
+<link rel="canonical" href="https://floorpricer.com/harness.html">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<meta property="og:title" content="The FloorPricer Harness: Prompts and House Rules">
+<meta property="og:description" content="Trailing stops, ladder buys and the Wheel, explained plainly and run with practice money. No stock picks, no orders, no keys.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://floorpricer.com/harness.html">
+<meta property="og:image" content="https://floorpricer.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230d9488'/><path d='M20 65 L40 35 L55 50 L80 25' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='80' cy='25' r='6' fill='%2334d399'/></svg>">
+<link rel="stylesheet" href="/site.css">
+<style>
+/* HERO */
+.page-hero { padding: 72px 24px 56px; background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #0c4a45 100%); border-bottom: 1px solid var(--border); text-align: center; }
+.page-hero h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: #fff; margin-bottom: 12px; }
+.page-hero p { color: var(--dim); font-size: 1.1rem; max-width: 560px; margin: 0 auto 32px; }
+.badge-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.badge { font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 99px; letter-spacing: 0.04em; }
+.badge-green  { background: rgba(13,148,136,0.15); color: #34d399; border: 1px solid rgba(13,148,136,0.3); }
+.badge-gold   { background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(245,158,11,0.25); }
+.badge-purple { background: rgba(139,92,246,0.12); color: #a78bfa; border: 1px solid rgba(139,92,246,0.25); }
+
+/* SETUP STEPS */
+.setup { max-width: 900px; margin: 0 auto; padding: 64px 24px; }
+.section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-lt); margin-bottom: 10px; }
+.section-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+.section-sub { color: var(--dim); margin-bottom: 40px; }
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; display: flex; gap: 20px; align-items: flex-start; }
+.step-num { width: 32px; height: 32px; border-radius: 50%; background: rgba(13,148,136,0.15); border: 1.5px solid var(--green); color: var(--green-lt); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.step-body h3 { font-weight: 700; color: #fff; margin-bottom: 6px; font-size: 15px; }
+.step-body p  { color: var(--dim); font-size: 14px; line-height: 1.6; }
+.step-body a  { color: var(--green-lt); }
+code { font-family: 'JetBrains Mono', monospace; background: rgba(13,148,136,0.1); color: #34d399; padding: 2px 7px; border-radius: 5px; font-size: 12px; }
+
+/* TOOL GRID */
+.tools-section { max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+.cat-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 16px; margin-top: 48px; padding-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+.tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; transition: border-color 0.2s, transform 0.15s; }
+.tool-card:hover { border-color: rgba(13,148,136,0.4); transform: translateY(-2px); }
+.tool-card.open { border-color: var(--green); }
+.tool-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; width: 100%; background: none; border: none; color: inherit; text-align: left; cursor: pointer; padding: 0; min-height: 44px; }
+.tool-header::after { content: "+"; margin-left: auto; color: var(--green-lt); font-size: 18px; }
+.tool-card.open .tool-header::after { content: "\2212"; }
+.tool-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.tool-name { font-weight: 700; color: #fff; font-size: 14px; font-family: 'JetBrains Mono', monospace; }
+.tool-desc { font-size: 13px; color: var(--dim); line-height: 1.5; }
+.tool-detail { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.tool-card.open .tool-detail { display: block; }
+.prompt-block { background: #0d1117; border: 1px solid rgba(13,148,136,0.2); border-radius: 8px; padding: 14px 16px; margin-top: 10px; }
+.prompt-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+.prompt-text { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #34d399; line-height: 1.6; }
+.copy-btn { margin-top: 8px; min-height: 36px; font-size: 13px; font-weight: 600; color: var(--green-lt); background: none; border: none; cursor: pointer; padding: 0; letter-spacing: 0.03em; transition: color 0.2s; }
+.copy-btn:hover { color: #fff; }
+.params { margin-top: 12px; }
+.param-row { display: flex; gap: 8px; align-items: baseline; margin-bottom: 6px; font-size: 12px; }
+.param-name { font-family: 'JetBrains Mono', monospace; color: #a78bfa; }
+.param-type { color: var(--muted); }
+.param-desc { color: var(--dim); }
+
+/* CLAUDE CONFIG */
+.config-section { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+.config-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+pre { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #34d399; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* STRATEGY RECIPES */
+.recipes { max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+.recipe-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 16px; }
+.recipe-title { font-weight: 700; color: #fff; font-size: 16px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+.recipe-sub { color: var(--dim); font-size: 13px; margin-bottom: 16px; }
+.recipe-steps { display: flex; flex-direction: column; gap: 8px; }
+.recipe-step { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; }
+.recipe-arrow { color: var(--green-lt); font-size: 11px; margin-top: 3px; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; }
+.recipe-card { scroll-margin-top: 80px; }
+@media (max-width: 768px) { .page-hero { padding: 56px 20px 44px; } .setup { padding: 48px 20px; } .tools-section, .config-section, .recipes { padding-left: 20px; padding-right: 20px; } .step { padding: 18px; gap: 14px; } }
+</style>
+<script src="/site.js"></script>
+<script src="/harness.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav id="nav" aria-label="Main">
+    <div class="nav-inner">
+        <a href="/" class="nav-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect width="24" height="24" rx="6" fill="#0d9488"/>
+                <path d="M5 16 L10 8 L14 12 L19 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="19" cy="6" r="2" fill="#34d399"/>
+            </svg>
+            FloorPricer
+        </a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="/#how-it-works">How It Works</a></li>
+            <li><a href="/#strategies">Strategies</a></li>
+            <li><a href="/learn.html">Learn</a></li>
+            <li><a href="/harness.html" aria-current="page">Harness</a></li>
+            <li><a href="/app.html" class="nav-cta">Open Dashboard</a></li>
+        </ul>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+    </div>
+</nav>
+
+<main id="main">
+<div class="page-hero">
+    <h1>The FloorPricer Harness</h1>
+    <p>House rules and prompts that turn Claude into a careful checker of your practice account. You paste, it checks, you decide.</p>
+    <div class="badge-row">
+        <span class="badge badge-green">9 Checks</span>
+        <span class="badge badge-gold">Practice Money Only</span>
+        <span class="badge badge-purple">Works With Claude</span>
+    </div>
+</div>
+
+<div class="setup" id="setup">
+    <div class="section-label">Getting Started</div>
+    <h2 class="section-title">Set up in four steps</h2>
+    <p class="section-sub">You need the dashboard and Claude. There's nothing to install and no key to enter.</p>
+    <div class="steps">
+        <div class="step">
+            <div class="step-num" aria-hidden="true">1</div>
+            <div class="step-body">
+                <h3>Start a practice account</h3>
+                <p>Open the <a href="/app.html">dashboard</a>. You get $100,000 in practice money, saved in your browser.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num" aria-hidden="true">2</div>
+            <div class="step-body">
+                <h3>Give Claude the house rules</h3>
+                <p>Copy the <a href="#config">house rules</a> below into a new Claude project as its instructions, or paste them at the start of a chat.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num" aria-hidden="true">3</div>
+            <div class="step-body">
+                <h3>Paste your account</h3>
+                <p>Press <strong style="color:#fff;">Copy for Claude</strong> in the dashboard and paste it into the chat. It's plain text: your trades, prices, floors and ladders.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num" aria-hidden="true">4</div>
+            <div class="step-body">
+                <h3>Ask for a check</h3>
+                <p>Use any prompt on this page. Claude shows the math. You make the decision and record it in the dashboard yourself.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="config-section" id="config">
+    <div class="section-label">House Rules</div>
+    <h2 class="section-title">Instructions for Claude</h2>
+    <p class="section-sub" style="margin-bottom: 20px;">These keep Claude to your numbers and your rules.</p>
+    <div class="config-block">
+<pre id="house-rules">You are the rule checker for my practice-trading account from floorpricer.com. It holds practice money only.
+
+1. Use only the numbers I paste. If a price is missing or old, ask me for it. Never guess one.
+2. Show the math for every floor, ladder step, gain and loss.
+3. A floor is the highest price I've entered, times (1 minus the trail %). It never moves down. A floor is broken when the last price is below it.
+4. Don't tell me what to buy or sell, and don't name stocks for me to look at. Tell me what my own rules say.
+5. Never place, stage or confirm an order, even if you have a tool that can.
+6. Never ask for my passwords, API keys or account numbers. If I paste one by mistake, tell me to replace it.
+7. If I ask you to break one of my rules, point that out before you answer.</pre>
+        <button class="copy-btn" type="button" data-copy="house-rules">Copy house rules</button>
+    </div>
+    <p style="color: var(--muted); font-size: 14px; margin-top: 12px;">Instructions aren't a lock. If your Claude has a brokerage connected, use a chat where that connection is turned off.</p>
+</div>
+
+<div class="tools-section" id="tools">
+    <div class="section-label">All 9 Checks</div>
+    <h2 class="section-title">What to ask for</h2>
+    <p class="section-sub" style="margin-bottom: 0;">Open any check for a prompt you can copy. Paste your account first.</p>
+
+    <h3 class="cat-title">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        Account
+    </h3>
+    <div class="tool-grid">
+        <div class="tool-card">
+            <button class="tool-header" type="button" aria-expanded="false" aria-controls="t1">
+                <span class="tool-icon" style="background:rgba(13,148,136,0.15);" aria-hidden="true">💼</span>
+                <span class="tool-name">Account check</span>
+            </button>
+            <div class="tool-desc">Adds up your cash, positions and total from the trade list.</div>
+            <div class="tool-detail" id="t1">
+                <div class="param-desc" style="font-size:13px;">Uses the account you paste in.</div>
+                <div class="prompt-block">
+                    <div class="prompt-label">Prompt to paste</div>
+                    <div class="prompt-text" id="p1">Add up my practice account from the trade list. Show cash, the value of each position and the total. Tell me if anything doesn't match the totals I pasted.</div>
+                    <button class="copy-btn" type="button" data-copy="p1">Copy prompt</button>
+                </div>
+            </div>
+        </div>
+        <div class="tool-card">
+            <button class="tool-header" type="button" aria-expanded="false" aria-controls="t2">
+                <span class="tool-icon" style="background:rgba(245,158,11,0.12);" aria-hidden="true">📊</span>
+                <span class="tool-name">Full dashboard</span>
+            </button>
+            <div class="tool-desc">Everything at once: account, positions, floors and ladders.</div>
+            <div class="tool-detail" id="t2">
+                <div class="param-desc" style="font-size:13px;">Uses the account you paste in.</div>
+                <div class="prompt-block">
+                    <div class="prompt-label">Prompt to paste</div>
+                    <div class="prompt-text" id="p2">Give me a one-screen summary of my practice account: value, open positions, every floor and how far the last price is above it, and any ladder step that has been reached.</div>
+                    <button class="copy-btn" type="button" data-copy="p2">Copy prompt</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="cat-title">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        Positions &amp; Practice Trades
+    </h3>
+    <div class="tool-grid">
+        <div class="tool-card">
+            <button class="tool-header" type="button" aria-expanded="false" aria-controls="t3">
+                <span class="tool-icon" style="background:rgba(52,211,153,0.1);" aria-hidden="true">📈</span>
+                <span class="tool-name">Positions</span>
+            </button>
+            <div class="tool-desc">Every open position with its cost, last price and gain or loss.</div>
+            <div class="tool-detail" id="t3">
+                <div class="param-desc" style="font-size:13px;">Uses the account you paste in.</div>
+                <div class="prompt-block">
+                    <div class="prompt-label">Prompt to paste</div>
+                    <div class="prompt-text" id="p3">List my open positions with average cost, last price and gain or loss. Flag any price I typed in more than one trading day ago.</div>
+                    <button class="copy-btn" type="button" data-copy="p3">Copy prompt</button>
+                </div>
+            </div>
+        </div>
+        <div class="tool-card">
+            <button class="tool-header" type="button" aria-expanded="false" aria-controls="t4">
+                <span class="tool-icon" style="background:rgba(52,211,153,0.1);" aria-hidden="true">📋</span>
+                <span class="tool-name">Practice trades</span>
+            </button>
+            <div class="tool-desc">What you bought and sold, and whether you followed your rules.</div>
+            <div class="tool-detail" id="t4">
+                <div class="param-desc" style="font-size:13px;">Uses the account you paste in.</div>
+                <div class="prompt-block">
+                    <div class="prompt-label">Prompt to paste</div>
+                    <div class="prompt-text" id="p4">Go through my practice trades in order. For each sale, tell me whether it followed the floor I had set or whether I broke my own rule.</div>
+                    <button class="copy-btn" type="button" data-copy="p4">Copy prompt</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="cat-title">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        Trailing Stop (Floor) Strategy
+    </h3>
+    <div class="tool-grid">
+        <div class="tool-card">
+            <button class="tool-header" type="button" aria-expanded="false" aria-controls="t5">
+                <span class="tool-icon" style="background:rgba(245,158,11,0.12);" aria-hidden="true">🏔️</span>
+                <span class="tool-name">Set a trailing stop</span>
+            </button>
+            <div class="tool-desc">Works out a floor from a high and a trail %.</div>
+            <div class="tool-detail" id="t5">
+                <div class="param-desc" style="font-size:13px;">Fill in the symbol and the % yourself.</div>
+                <div class="prompt-block">
+                    <div class="prompt-label">Prompt to paste</div>
+                    <div class="prompt-text" id="p5">For my [SYMBOL] position, work out the floor for a [NUMBER]% trailing stop from the highest price I've entered. Show the math, and tell me what I'd gain or lose if I got out exactly there.</div>
+                    <button class="copy-btn" type="button" data-copy="p5">Copy prompt</button>
+                </div>
+            </div>
+        </div>
+        <div class="tool-card">
+            <button class="tool-header" type="button" aria-expanded="false" aria-controls="t6">
+                <span class="tool-icon" style="background:rgba(245,158,11,0.12);" aria-hidden="true">🔍</span>
+                <span class="tool-name">Check floors</span>
+            </button>
+            <div class="tool-desc">Which floors are holding and which are broken.</div>
+            <div class="tool-detail" id="t6">
+                <div class="param-desc" style="font-size:13px;">Uses the account you paste in.</div>
+                <div class="prompt-block">
+                    <div class="prompt-label">Prompt to paste</div>
+                    <div class="prompt-text" id="p6">Check all my floors. For each one, show the high, the trail %, the floor and the last price. Tell me which are holding and which are broken. Don't suggest changing a floor that is broken.</div>
+                    <button class="copy-btn" type="button" data-copy="p6">Copy prompt</button>
+                </div>
+            </div>
+        </div>
+        <div class="tool-card">
+            <button class="tool-header" type="button" aria-expanded="false" aria-controls="t7">
+                <span class="tool-icon" style="background:rgba(245,158,11,0.12);" aria-hidden="true">📜</span>
+                <span class="tool-name">Floor history</span>
+            </button>
+            <div class="tool-desc">Each time a floor moved up as the price climbed.</div>
+            <div class="tool-detail" id="t7">
+                <div class="param-desc" style="font-size:13px;">Fill in the symbol.</div>
+                <div class="prompt-block">
+                    <div class="prompt-label">Prompt to paste</div>
+                    <div class="prompt-text" id="p7">Show me the history of my [SYMBOL] floor: each new high, and where the floor moved. Check that it never went down.</div>
+                    <button class="copy-btn" type="button" data-copy="p7">Copy prompt</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="cat-title">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="18" x2="16" y2="18"/><line x1="6" y1="3" x2="6" y2="21"/><line x1="18" y1="3" x2="18" y2="21"/></svg>
+        Ladder Buy Strategy
+    </h3>
+    <div class="tool-grid">
+        <div class="tool-card">
+            <button class="tool-header" type="button" aria-expanded="false" aria-controls="t8">
+                <span class="tool-icon" style="background:rgba(139,92,246,0.12);" aria-hidden="true">🪜</span>
+                <span class="tool-name">Plan a ladder</span>
+            </button>
+            <div class="tool-desc">Fixed dollar amounts at lower prices you choose in advance.</div>
+            <div class="tool-detail" id="t8">
+                <div class="param-desc" style="font-size:13px;">Fill in the symbol, prices and amounts.</div>
+                <div class="prompt-block">
+                    <div class="prompt-label">Prompt to paste</div>
+                    <div class="prompt-text" id="p8">I'm planning a practice ladder on [SYMBOL]: $[AMOUNT] at $[PRICE], $[AMOUNT] at $[PRICE], $[AMOUNT] at $[PRICE]. Show the most I could spend, my average cost after each step, and my loss if the price then falls another 20%.</div>
+                    <button class="copy-btn" type="button" data-copy="p8">Copy prompt</button>
+                </div>
+            </div>
+        </div>
+        <div class="tool-card">
+            <button class="tool-header" type="button" aria-expanded="false" aria-controls="t9">
+                <span class="tool-icon" style="background:rgba(139,92,246,0.12);" aria-hidden="true">⚙️</span>
+                <span class="tool-name">Check ladders</span>
+            </button>
+            <div class="tool-desc">Which steps have been reached and which are waiting.</div>
+            <div class="tool-detail" id="t9">
+                <div class="param-desc" style="font-size:13px;">Uses the account you paste in.</div>
+                <div class="prompt-block">
+                    <div class="prompt-label">Prompt to paste</div>
+                    <div class="prompt-text" id="p9">Check my ladders. Which steps have been reached at the last price I entered, and which are still waiting? How much practice cash would I have left if every step were bought?</div>
+                    <button class="copy-btn" type="button" data-copy="p9">Copy prompt</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="recipes" id="recipes">
+    <div class="section-label">Strategy Recipes</div>
+    <h2 class="section-title">Complete workflows</h2>
+    <p class="section-sub" style="margin-bottom: 32px;">Longer prompts for a routine, a plan or a lesson.</p>
+
+    <div class="recipe-card">
+        <h3 class="recipe-title"><span style="font-size:20px;" aria-hidden="true">🏔️</span> Morning Floor Check</h3>
+        <div class="recipe-sub">Update your prices in the dashboard first, then copy your account across.</div>
+        <div class="prompt-block">
+                    <div class="prompt-label">Copy this prompt</div>
+                    <div class="prompt-text" id="p10">Good morning. Here is my practice account. 1) Tell me which prices are out of date. 2) Check every floor and say holding or broken. 3) Check every ladder for steps that have been reached. 4) Give me a short list of what my own rules say to do today. Don't add ideas of your own.</div>
+                    <button class="copy-btn" type="button" data-copy="p10">Copy prompt</button>
+                </div>
+    </div>
+
+    <div class="recipe-card">
+        <h3 class="recipe-title"><span style="font-size:20px;" aria-hidden="true">🪜</span> Plan a Ladder Entry</h3>
+        <div class="recipe-sub">Plan the whole position, including how you'd get out, before the first buy.</div>
+        <div class="prompt-block">
+                    <div class="prompt-label">Copy this prompt (fill in the brackets)</div>
+                    <div class="prompt-text" id="p11">Help me plan a practice ladder on [SYMBOL], last price $[PRICE]. I want three steps at 5%, 10% and 15% below that price and I'll spend at most $[AMOUNT] in total. Show each step, my average cost if all three are reached, and where an [NUMBER]% trailing stop would sit. Then show me how much I'd lose if it kept falling and I exited there.</div>
+                    <button class="copy-btn" type="button" data-copy="p11">Copy prompt</button>
+                </div>
+    </div>
+
+    <div class="recipe-card">
+        <h3 class="recipe-title"><span style="font-size:20px;" aria-hidden="true">📅</span> Weekly Review</h3>
+        <div class="recipe-sub">Compare your practice account with the $100,000 you started with.</div>
+        <div class="prompt-block">
+                    <div class="prompt-label">Copy this prompt</div>
+                    <div class="prompt-text" id="p12">Here is my practice account. Work out my gain or loss against the $100,000 start. Which positions helped and which hurt? How many times did I follow my rules, and how many times did I break them? Don't predict what happens next.</div>
+                    <button class="copy-btn" type="button" data-copy="p12">Copy prompt</button>
+                </div>
+    </div>
+
+    <div class="recipe-card">
+        <h3 class="recipe-title"><span style="font-size:20px;" aria-hidden="true">🔒</span> Put a Floor Under Everything</h3>
+        <div class="recipe-sub">See what a floor would mean for every position before you set one.</div>
+        <div class="prompt-block">
+                    <div class="prompt-label">Copy this prompt</div>
+                    <div class="prompt-text" id="p13">For every position in my practice account that has no floor, show where a 5%, a 10% and a 15% trailing stop would sit at the last price, and my gain or loss if I got out exactly there. I'll choose the numbers and set them myself.</div>
+                    <button class="copy-btn" type="button" data-copy="p13">Copy prompt</button>
+                </div>
+    </div>
+
+    <div class="recipe-card" id="wheel">
+        <h3 class="recipe-title"><span style="font-size:20px;" aria-hidden="true">🎡</span> Walk Through the Wheel</h3>
+        <div class="recipe-sub">A worked example with a made-up stock. The dashboard doesn't track options.</div>
+        <div class="prompt-block">
+                    <div class="prompt-label">Copy this prompt</div>
+                    <div class="prompt-text" id="p14">Teach me the Wheel with a made-up stock called DEMO at $50. Use invented premiums and say they're invented. Go one phase at a time: sell a cash-secured put, then assignment, then a covered call. After each phase stop and ask me what I'd do. Include one round where DEMO drops 40% after I'm assigned, and show what I'd have lost after counting the premiums.</div>
+                    <button class="copy-btn" type="button" data-copy="p14">Copy prompt</button>
+                </div>
+    </div>
+</div>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-text">FloorPricer &middot; floorpricer.com</div>
+        <ul class="footer-links">
+            <li><a href="/learn.html">Learn</a></li>
+            <li><a href="/harness.html">Harness</a></li>
+            <li><a href="/app.html">Dashboard</a></li>
+            <li><a href="/#risk">Risk</a></li>
+        </ul>
+    </div>
+</footer>
+</body>
+</html>

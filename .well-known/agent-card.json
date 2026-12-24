@@ -1,10 +1,10 @@
 {
  "protocolVersion": "0.3.0",
  "name": "floorpricer.com",
- "description": "The price floor for home care: the lowest hourly pay a home caregiver can live on in a county (MIT Living Wage Calculator, one adult), next to what home health and personal care aides earn in that state (BLS OEWS May 2025). Read-only; no forms, accounts or data capture. No investment content.",
+ "description": "FloorPricer teaches three rule-based trading strategies (trailing stop, ladder buy, the Wheel) and gives you a $100,000 practice-money dashboard that works with your own Claude. Not investment advice. No stock picks. It never places an order, connects to a brokerage or asks for keys.",
  "url": "https://estate-a2a-evp2i5s5hq-uc.a.run.app/floorpricer.com/a2a",
  "preferredTransport": "JSONRPC",
- "version": "1.0.0",
+ "version": "2.0.0",
  "provider": {
   "organization": "floorpricer.com",
   "url": "https://floorpricer.com"
@@ -24,14 +24,14 @@
  ],
  "skills": [
   {
-   "id": "county",
-   "name": "Find the price floor for a county",
-   "description": "Find the price floor for a county: open the state's county list on the MIT calculator and read 1 adult, 0 children; compare with the state's aide median",
+   "id": "simulator",
+   "name": "Try the floor simulator",
+   "description": "Drag a trailing stop from 3% to 25% on a fixed, made-up price path and see where it takes you out",
    "tags": [
     "floorpricer.com"
    ],
    "examples": [
-    "Find the price floor for a county: open the state's county list on the MIT calculator and read 1 adult, 0 children; compare with the state's aide median"
+    "Try the floor simulator"
    ],
    "inputModes": [
     "text/plain"
@@ -42,14 +42,14 @@
    ]
   },
   {
-   "id": "gap",
-   "name": "See the gap between the floor and aide pay in nine example…",
-   "description": "See the gap between the floor and aide pay in nine example counties",
+   "id": "strategies",
+   "name": "Read the three strategies",
+   "description": "Trailing stop, ladder buy and the Wheel, step by step, with how each can lose money",
    "tags": [
     "floorpricer.com"
    ],
    "examples": [
-    "See the gap between the floor and aide pay in nine example counties"
+    "Read the three strategies"
    ],
    "inputModes": [
     "text/plain"
@@ -60,14 +60,14 @@
    ]
   },
   {
-   "id": "method",
-   "name": "How the floor is set",
-   "description": "How the floor is set: eight basic needs plus taxes, 2,080 hours, no savings or retirement",
+   "id": "crashes",
+   "name": "See six real crashes with a 15% floor",
+   "description": "Daily closing prices: where a 15% trailing stop set at the peak would have got out",
    "tags": [
     "floorpricer.com"
    ],
    "examples": [
-    "How the floor is set: eight basic needs plus taxes, 2,080 hours, no savings or retirement"
+    "See six real crashes with a 15% floor"
    ],
    "inputModes": [
     "text/plain"
@@ -78,14 +78,14 @@
    ]
   },
   {
-   "id": "ask",
-   "name": "Five questions to ask a home care agency about what the car…",
-   "description": "Five questions to ask a home care agency about what the caregiver earns",
+   "id": "learn",
+   "name": "Take the three lessons",
+   "description": "The order to learn in, and how to start with practice money",
    "tags": [
     "floorpricer.com"
    ],
    "examples": [
-    "Five questions to ask a home care agency about what the caregiver earns"
+    "Take the three lessons"
    ],
    "inputModes": [
     "text/plain"
@@ -96,14 +96,32 @@
    ]
   },
   {
-   "id": "hire",
-   "name": "Hiring a caregiver yourself",
-   "description": "Hiring a caregiver yourself: household employer taxes (IRS Publication 926)",
+   "id": "harness",
+   "name": "Copy the house rules and prompts for Claude",
+   "description": "Nine checks and five workflows for a practice account you paste in",
    "tags": [
     "floorpricer.com"
    ],
    "examples": [
-    "Hiring a caregiver yourself: household employer taxes (IRS Publication 926)"
+    "Copy the house rules and prompts for Claude"
+   ],
+   "inputModes": [
+    "text/plain"
+   ],
+   "outputModes": [
+    "text/plain",
+    "application/json"
+   ]
+  },
+  {
+   "id": "dashboard",
+   "name": "Use the practice dashboard",
+   "description": "Record practice trades, set floors, plan ladders and copy the account as text. Saved in the browser only",
+   "tags": [
+    "floorpricer.com"
+   ],
+   "examples": [
+    "Use the practice dashboard"
    ],
    "inputModes": [
     "text/plain"

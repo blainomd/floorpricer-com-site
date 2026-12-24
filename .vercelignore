@@ -3,3 +3,4 @@ AGENTS.md
 .githooks/
 design.json
 .design-drift.json
+tests/
