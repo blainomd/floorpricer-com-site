@@ -1,4 +1,4 @@
-// node tests/buttons.js [phone|desktop]   Presses every link and button. Both screens unless you name one.
+// node tests/buttons.js [phone|desktop] [links|buttons]   Presses every link and button. Everything unless you name a part.
 const assert = require('assert'), fs = require('fs'), http = require('http'), path = require('path');
 const { chromium, devices } = require('playwright');
 const ROOT = path.join(__dirname, '..'), TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2' };
@@ -27,7 +27,7 @@ const PAGES = ['/', '/learn.html', '/harness.html', '/app.html', '/404.html'];
         let links = 0, buttons = 0;
 
         // Every link lands on a real page and, if it names a section, on that section.
-        for (const p of PAGES) {
+        if (process.argv[3] !== 'buttons') for (const p of PAGES) {
             await page.goto(base + p);
             const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
             assert.ok(over <= 0, `${name} ${p} scrolls sideways by ${over}px`);
@@ -38,7 +38,7 @@ const PAGES = ['/', '/learn.html', '/harness.html', '/app.html', '/404.html'];
                 if (await a.evaluate((e) => e.classList.contains('skip'))) { await a.focus(); await page.keyboard.press('Enter'); links++; continue; }
                 if (name === 'phone' && await a.evaluate((e) => !!e.closest('.nav-links'))) await press(menu);
                 // The dashboard's own links show once an account is started.
-                if (await a.evaluate((e) => !!e.closest('#dashboard')) && await page.locator('#dashboard').isHidden()) await press(page.locator('[data-act=start]'));
+                if (await a.evaluate((e) => !!e.closest('#dashboard')) && await page.locator('#dashboard').isHidden()) await press(page.locator('#setup-screen [data-act=start]'));
                 if (await a.evaluate((e) => !!e.closest('#setup-screen'))) { await page.evaluate(() => localStorage.clear()); await page.reload(); }
                 await press(a);
                 await page.waitForURL((u) => u.pathname + u.hash === new URL(href, base + p).pathname + new URL(href, base + p).hash);
@@ -53,6 +53,7 @@ const PAGES = ['/', '/learn.html', '/harness.html', '/app.html', '/404.html'];
             }
         }
 
+        if (process.argv[3] !== 'links') {
         // Phone menu
         if (name === 'phone') for (const p of PAGES) {
             await page.goto(base + p);
@@ -70,6 +71,24 @@ const PAGES = ['/', '/learn.html', '/harness.html', '/app.html', '/404.html'];
             assert.ok(exit < floor && exit <= last, `slider ${v}`); last = exit;
         }
         await press(page.locator('#fl-replay')); buttons++;
+        const compare = async () => (await page.locator('#fl-compare b').allTextContents()).join(' ');
+        for (const [p, want] of [['dip', '+6.0% 0.0% +51.0% +51.0% +51.0%'], ['gap', '-4.0% -4.0% -4.0% -4.0% -4.0%'], ['crash', '']]) {
+            await press(page.locator(`[data-path=${p}]`)); buttons++;
+            if (want) assert.equal(await compare(), want);
+            for (const b of await page.locator('#fl-compare button').all()) {
+                await press(b); assert.equal(await b.getAttribute('aria-pressed'), 'true'); buttons++;
+                assert.equal(await b.locator('b').textContent(), await page.textContent('#fl-result'));
+            }
+        }
+        await press(page.locator('[data-path=dip]')); await page.locator('#fl-slider').fill('20'); assert.match(await page.textContent('#fl-verdict'), /never broke/);
+
+        // Lessons: every answer explains itself, one right answer each
+        await page.goto(base + '/learn.html');
+        for (const q of await page.locator('.quiz').all()) {
+            let right = 0;
+            for (const b of await q.locator('button').all()) { await press(b); if (/^Right\. ./.test(await q.locator('.quiz-why').textContent())) right++; else assert.match(await q.locator('.quiz-why').textContent(), /^Not quite\. ./); buttons++; }
+            assert.equal(right, 1);
+        }
 
         // Harness: open every check, copy every prompt
         await page.goto(base + '/harness.html');
@@ -96,20 +115,31 @@ const PAGES = ['/', '/learn.html', '/harness.html', '/app.html', '/404.html'];
         await page.goto(base + '/app.html');
         assert.equal(await page.evaluate(() => localStorage.getItem('fp_key') || localStorage.getItem('fp_secret')), null, 'old keys are cleared');
         assert.equal(await page.locator('input[type=password]').count(), 0);
-        await act('start'); assert.equal(await cash(), '$100,000.00');
+        await act('example'); assert.equal(await page.locator('#today-body .do-row').count(), 4); assert.ok(await page.locator('#value-chart').isVisible());
+        await act('fill-floor'); await submit('floor-form'); await says('DEMO-C floor set');
+        assert.ok(await page.locator('[data-act=save]').isHidden()); assert.equal(await page.evaluate(() => localStorage.length), 0, 'the example is never saved');
+        await act('start'); assert.equal(await cash(), '$100,000.00'); assert.ok(await page.locator('#example-bar').isHidden()); assert.ok(await page.locator('#undo-btn').isDisabled());
         await act('first'); assert.equal(await page.evaluate(() => document.activeElement.id), 't-symbol');
         await submit('trade-form'); await says('Enter a symbol');
         await fill({ 't-symbol': 'demo', 't-qty': '50', 't-price': '100' }); await submit('trade-form'); await says('Recorded: buy 50 DEMO');
         assert.equal(await cash(), '$95,000.00');
-        await act('undo'); assert.equal(await cash(), '$100,000.00'); assert.ok(await page.locator('#undo-btn').isDisabled());
+        await act('undo'); await says('Undone'); assert.equal(await cash(), '$100,000.00'); assert.ok(await page.locator('#undo-btn').isDisabled());
         await fill({ 't-symbol': 'demo', 't-qty': '50', 't-price': '100' }); await page.press('#t-price', 'Enter'); await says('Recorded: buy');
         await fill({ 'f-symbol': 'DEMO', 'f-pct': '10' }); await submit('floor-form'); await says('floor set at \\$90.00');
-        await act('fill-price'); await fill({ 'p-price': '110' }); await submit('price-form'); await says('raised to \\$99.00');
+        await act('fill-price'); await fill({ 'px-DEMO': '110' }); await submit('price-form'); await says('raised to \\$99.00');
         await press(page.locator('#floors-list summary')); assert.equal(await page.locator('#floors-list details li').count(), 2);
-        await act('fill-price'); await fill({ 'p-price': '98.5' }); await submit('price-form'); await says('Floor broken');
+        await act('fill-price'); await fill({ 'px-DEMO': '98.5' }); await submit('price-form'); await says('Floor broken');
         assert.equal(await page.locator('.order-row').count(), 1, 'a broken floor records nothing by itself');
         assert.ok(await page.locator('#floors-list details[open]').count());
 
+        assert.match(await page.textContent('#today-body'), /DEMO broke its \$99\.00 floor at \$98\.50/);
+        // Ask Claude: rules, question and account together
+        for (const v of await page.locator('#ask-q option').evaluateAll((o) => o.map((x) => x.value))) {
+            await page.selectOption('#ask-q', v);
+            if (v === 'own') { await submit('ask-form'); await says('Type your question'); await fill({ 'ask-own': 'Is my floor right?' }); }
+            await submit('ask-form'); await says('Copied');
+            const got = await page.evaluate(() => navigator.clipboard.readText()); assert.match(got, /Never place, stage or confirm an order[^]*MY QUESTION\n.+[^]*BROKEN at \$98\.50/); if (v === 'own') assert.match(got, /Is my floor right\?/); buttons++;
+        }
         await act('copy'); await says('Copied'); assert.match(await page.evaluate(() => navigator.clipboard.readText()), /BROKEN at \$98\.50/);
         let [dl] = await Promise.all([page.waitForEvent('download'), act('save')]); const file = await dl.path();
         await page.reload(); assert.equal(await cash(), '$95,000.00', 'survives a reload');
@@ -120,6 +150,7 @@ const PAGES = ['/', '/learn.html', '/harness.html', '/app.html', '/404.html'];
         await press(page.locator('#floors-list [data-act="fill-sell"]')); await submit('trade-form'); await says('Recorded: sell');
         assert.equal(await cash(), '$99,925.00'); assert.equal(await page.locator('#floors-list .item').count(), 0);
 
+        assert.match(await page.textContent('#trades-body'), /You sold after the \$99\.00 floor broke/);
         await fill({ 'l-symbol': 'DEMO', 'l-p1': '100', 'l-d1': '500', 'l-p2': '92', 'l-d2': '500', 'l-p3': '85', 'l-d3': '500' }); await submit('ladder-form'); await says('Ladder planned');
         await act('fill-rung'); await submit('trade-form'); await says('Recorded: buy 5.07');
         assert.match(await page.textContent('#ladders-list'), /Bought.*Waiting.*Waiting/s);
@@ -127,6 +158,15 @@ const PAGES = ['/', '/learn.html', '/harness.html', '/app.html', '/404.html'];
         await fill({ 'f-symbol': 'DEMO', 'f-pct': '5' }); await submit('floor-form'); await act('remove-floor'); await says('floor removed');
 
         let answer = false; page.on('dialog', (d) => answer ? d.accept() : d.dismiss());
+        // Buy with a floor in one go, then a slipped decimal point, then undo
+        await press(page.locator('#tab-buy')); await fill({ 't-symbol': 'DEMOX', 't-qty': '10', 't-price': '50', 't-floor': '10', 't-note': 'Testing <b>notes</b>' });
+        assert.match(await page.textContent('#t-total'), /10% floor would lose \$50\.00/); await submit('trade-form'); await says('Floor set at \\$45\\.00');
+        assert.match(await page.textContent('#trades-body'), /Testing <b>notes<\/b>/);
+        await fill({ 'px-DEMOX': '520' }); await submit('price-form'); assert.match(await page.textContent('#floors-list'), /Floor \$45\.00/, 'saying no changes nothing');
+        answer = true; await submit('price-form'); await says('raised to \\$468\\.00'); await act('undo'); assert.match(await page.textContent('#floors-list'), /Floor \$45\.00/); answer = false;
+        await fill({ 'px-DEMOX': '52', 'p-symbol': 'other', 'p-price': '7' }); await submit('price-form'); await says('2 prices updated');
+        await submit('price-form'); await says('at least one price');
+        const kept = await cash(); answer = true; await act('reset'); await act('undo'); assert.equal(await cash(), kept, 'Start Over can be undone'); answer = false;
         const before = await cash(); await act('reset'); assert.equal(await cash(), before, 'saying no keeps the account');
         answer = true;
         const load = async (f) => { const [c] = await Promise.all([page.waitForEvent('filechooser'), act('load')]); await c.setFiles(f); };
@@ -138,6 +178,7 @@ const PAGES = ['/', '/learn.html', '/harness.html', '/app.html', '/404.html'];
         const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); assert.ok(over <= 0, 'dashboard scrolls sideways ' + over);
         buttons += await page.evaluate(() => document.querySelectorAll('#dashboard button').length);
 
+        }
         // No page can reach the network, even if a script tried.
         const errs = errors.length; assert.equal(await page.evaluate(() => fetch('https://example.com', { method: 'POST' }).then(() => 'sent', () => 'blocked')), 'blocked');
         errors.length = errs; assert.deepEqual(outside, []); assert.deepEqual(errors, []);

@@ -9,7 +9,7 @@
   "actions": [
     {
       "id": "simulator",
-      "label": "Try the floor simulator: Drag a trailing stop from 3% to 25% on a fixed, made-up price path and see where it takes you out",
+      "label": "Try the floor simulator: Pick one of three made-up markets (a crash, a dip that recovers, an overnight drop), drag a trailing stop from 3% to 25% and see where it takes you out",
       "url": "https://floorpricer.com/#floor-lab",
       "auth": "none",
       "uploads_data": false
@@ -30,7 +30,7 @@
     },
     {
       "id": "learn",
-      "label": "Take the three lessons: The order to learn in, and how to start with practice money",
+      "label": "Take the three lessons: Trailing stops, ladders and the Wheel, and keeping a rule, each with how it can lose money and a practice question",
       "url": "https://floorpricer.com/learn.html",
       "auth": "none",
       "uploads_data": false
@@ -44,8 +44,29 @@
     },
     {
       "id": "dashboard",
-      "label": "Use the practice dashboard: Record practice trades, set floors, plan ladders and copy the account as text. Saved in the browser only",
+      "label": "Use the practice dashboard: Record practice trades with a note, set floors, plan ladders, see what your rules say and whether you followed them. Saved in the browser only. Has a made-up example to look around first",
       "url": "https://floorpricer.com/app.html",
+      "auth": "none",
+      "uploads_data": false
+    },
+    {
+      "id": "today",
+      "label": "See what your rules say: Broken floors, reached ladder steps, old prices and positions with no floor, in one list",
+      "url": "https://floorpricer.com/app.html#today",
+      "auth": "none",
+      "uploads_data": false
+    },
+    {
+      "id": "ask",
+      "label": "Copy a question for Claude: The house rules, one question and the whole practice account in one copy",
+      "url": "https://floorpricer.com/app.html#ask",
+      "auth": "none",
+      "uploads_data": false
+    },
+    {
+      "id": "results",
+      "label": "Review results and rules: Practice value by day, and how many sales followed a broken floor",
+      "url": "https://floorpricer.com/app.html#results",
       "auth": "none",
       "uploads_data": false
     }

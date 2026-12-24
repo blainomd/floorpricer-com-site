@@ -2,11 +2,13 @@
 
 One job: help one person use AI for the stock market with practice money. Three rule-based strategies, a floor simulator, a $100,000 practice dashboard, and house rules plus prompts for Claude. Retirement planning belongs to enoughtolast.com, not here.
 
-- Pages: `/` (#floor-lab, #how-it-works, #strategies, #the-case, #scenarios-table, #risk), `/learn.html`, `/harness.html` (#config, #tools, #recipes, #wheel), `/app.html` (#positions, #floors, #trades, #price, #trade, #ladders). Link with `.html`; `cleanUrls` is off.
+- Pages: `/` (#floor-lab, #how-it-works, #strategies, #the-case, #scenarios-table, #risk), `/learn.html` (#lesson-1 to #lesson-3), `/harness.html` (#config, #tools, #recipes, #wheel), `/app.html` (#today, #ask, #results, #positions, #floors, #trades, #price, #trade, #ladders). Link with `.html`; `cleanUrls` is off.
 - Static, framework-null. Everything served lives at the repo root; never add a public/ folder.
 - **Hard rules (Blaine, 2026-12-24): no stock picks; never place an order; never ask for keys.** The page policy backs this up: `connect-src 'none'` in every page and in vercel.json, so no page can send anything anywhere. Don't loosen it.
 - No forms that collect anything, no accounts, no tracking, no pricing, no made-up profits. Say "no account" and "nothing to buy", never the word "free". Examples use the invented ticker DEMO or [SYMBOL]. Never name the medical director or the PT.
 - The practice account lives in the browser (localStorage key `fp_practice_v1`). `practice.js` replays the trade list, so changes there need `node tests/practice.test.js`. After any page change run `node tests/buttons.js`.
+- `prompts.js` repeats the house rules and six prompts from `harness.html` so the dashboard can copy them. Change both; the practice test fails if they differ.
+- Saved accounts gained fields on 2026-12-24 (`note`, `rule` and `floor` on trades, `bent`, `days`). Older copies must keep loading. The practice account can't handle stock splits or dividends.
 - Dated facts: the crash table (Yahoo Finance daily closes, read 2026-12-24) and the NYSE holiday list in `practice.js`, which ends in 2027. After that the market label shows the usual hours instead of open or closed. Add 2028 when NYSE's list is to hand.
 - A new section ships with its agent.json action and llms.txt line the same day.
 - Canonical repo for floorpricer.com: this folder (~/Documents/floorpricer-com-site). ⚠ `~/Documents/floorpricer-site` (remote blainomd/floorpricer.com, now enoughtolast.com) is a different site; `~/Documents/floorpricer-mcp` is a separate server that needs brokerage keys and is not part of this site.

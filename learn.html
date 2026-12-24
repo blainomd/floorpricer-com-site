@@ -86,7 +86,7 @@
 }
 
 .reg-grid {
-    max-width: 1200px;
+    max-width: 1152px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -204,58 +204,25 @@
     margin: 0 auto;
 }
 
-.upcoming-grid {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.webinar-card {
-    background: var(--white);
-    border: 1px solid var(--gray-100);
-    border-radius: 16px;
-    padding: 32px;
-    transition: box-shadow 0.3s, transform 0.3s;
-}
-
-.webinar-card:hover {
-    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-    transform: translateY(-2px);
-}
-
-.webinar-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 12px;
-    border-radius: 100px;
-    background: rgba(13,148,136,0.08);
-    color: var(--green-btn);
-    font-size: 0.75rem;
-    font-weight: 600;
-    margin-bottom: 16px;
-}
-
-.webinar-card h3 {
-    font-size: 1.125rem;
-    color: var(--gray-900);
-    margin-bottom: 8px;
-    font-weight: 700;
-}
-
-.webinar-card .date {
-    font-size: 0.8125rem;
-    color: var(--green-btn);
-    font-weight: 600;
-    margin-bottom: 12px;
-}
-
-.webinar-card .desc {
-    font-size: 0.875rem;
-    color: var(--gray-500);
-    line-height: 1.6;
-}
+.lesson { max-width: 760px; margin: 0 auto 56px; scroll-margin-top: 88px; }
+.lesson:last-child { margin-bottom: 0; }
+.lesson-num { color: var(--green-btn); font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+.lesson h3 { font-size: 1.5rem; color: var(--gray-900); margin-bottom: 12px; }
+.lesson p, .lesson li { color: var(--gray-600); font-size: 1rem; line-height: 1.7; }
+.lesson p { margin-bottom: 14px; }
+.lesson ul { margin: 0 0 14px 20px; }
+.lesson a { color: var(--green-btn); font-weight: 600; }
+.lesson table { width: 100%; border-collapse: collapse; margin: 4px 0 18px; font-size: 0.95rem; }
+.lesson th, .lesson td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--gray-100); color: var(--gray-600); }
+.lesson th { color: var(--gray-900); }
+.quiz { background: var(--gray-50); border: 1px solid var(--gray-100); border-radius: 14px; padding: 22px; margin: 20px 0; }
+.quiz .ask { color: var(--gray-900); font-weight: 600; }
+.quiz-picks { display: flex; flex-wrap: wrap; gap: 10px; }
+.quiz button { font: 600 0.95rem 'Inter', sans-serif; padding: 10px 18px; min-height: 44px; background: var(--white); color: var(--gray-900); border: 1px solid #94a3b8; border-radius: 10px; cursor: pointer; text-align: left; }
+.quiz button:hover { border-color: var(--green-btn); }
+.quiz button.right { background: #ecfdf5; border-color: var(--green-btn); }
+.quiz button.wrong { background: #fef2f2; border-color: #b91c1c; }
+.quiz .quiz-why { margin: 14px 0 0; min-height: 1.7em; }
 
 /* ===== CTA ===== */
 .learn-cta {
@@ -303,10 +270,11 @@
     .reg-section, .upcoming, .learn-cta { padding: 56px 20px; }
     .reg-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .start-card { padding: 28px 24px; }
-    .upcoming-grid { grid-template-columns: 1fr; }
+    .lesson th, .lesson td { padding: 8px 6px; font-size: 0.88rem; }
 }
 </style>
 <script src="/site.js"></script>
+<script src="/learn.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -377,28 +345,63 @@
 <section class="upcoming">
     <div class="upcoming-header">
         <h2>The Three Lessons</h2>
-        <p>Each one is on the site now. Take them in order.</p>
+        <p>About ten minutes in all. Each ends with a question, so you know it stuck.</p>
     </div>
-    <div class="upcoming-grid">
-        <a href="/#floor-lab" class="webinar-card" style="text-decoration:none;color:inherit;display:block;">
-            <div class="webinar-badge">Run it now</div>
-            <h3>Trailing Stops: Decide Your Exit Before You Need It</h3>
-            <div class="date">Open the simulator &rarr;</div>
-            <p class="desc">How a trailing stop follows a price up and tells you when to get out. Set the floor yourself and see what tight and loose each cost you.</p>
-        </a>
-        <a href="/#strategies" class="webinar-card" style="text-decoration:none;color:inherit;display:block;">
-            <div class="webinar-badge">Read the breakdown</div>
-            <h3>Ladder Buys and the Wheel Strategy</h3>
-            <div class="date">See all three strategies &rarr;</div>
-            <p class="desc">How a ladder plans your buys at lower prices, how the Wheel collects option premiums, and how each of them can lose money.</p>
-        </a>
-        <a href="/#the-case" class="webinar-card" style="text-decoration:none;color:inherit;display:block;">
-            <div class="webinar-badge">Why it exists</div>
-            <h3>Wall Street Tools, Main Street Values</h3>
-            <div class="date">Read the case for a rule &rarr;</div>
-            <p class="desc">Why a limit you set while you're calm is easier to keep than one you make up in a crash, and what six real crashes show about it.</p>
-        </a>
-    </div>
+<div class="lessons">
+    <article class="lesson" id="lesson-1">
+        <p class="lesson-num">Lesson 1</p>
+        <h3>Trailing Stops: Decide Your Exit Before You Need It</h3>
+        <p>A trailing stop is one number you choose in advance: how far the price may fall from its high before you get out. That gives you a floor. New highs lift it. Nothing lowers it.</p>
+        <p><b>Floor = highest price &times; (1 &minus; trail %).</b> Here is a 10% trail on a made-up stock you bought at $100:</p>
+        <table><thead><tr><th>Price</th><th>High so far</th><th>Floor</th><th>Your rule says</th></tr></thead><tbody>
+            <tr><td>$100</td><td>$100</td><td>$90</td><td>Hold</td></tr>
+            <tr><td>$120</td><td>$120</td><td>$108</td><td>Hold</td></tr>
+            <tr><td>$112</td><td>$120</td><td>$108</td><td>Hold</td></tr>
+            <tr><td>$107</td><td>$120</td><td>$108</td><td>Exit</td></tr>
+        </tbody></table>
+        <p><b>How it can lose you money.</b> A tight floor sells you out of ordinary dips, and you miss the recovery. A loose one gives back more before it acts. And if the price drops overnight, you get out where the market opens, not at your floor.</p>
+        <div class="quiz">
+            <p class="ask">You set a 10% trail. The highest price so far is $150, and it is now $140. Where is your floor?</p>
+            <div class="quiz-picks"><button type="button" aria-pressed="false">$126</button><button type="button" aria-pressed="false" data-right>$135</button><button type="button" aria-pressed="false">$140</button></div>
+            <p class="quiz-why" role="status" data-why="$150 &times; 0.90 = $135. At $140 the price is still above it, so your rule says hold." data-hint="Work from the highest price, not the price now: $150 &times; 0.90."></p>
+        </div>
+        <p>Next: <a href="/#floor-lab">try it in the simulator</a>, including the overnight drop.</p>
+    </article>
+
+    <article class="lesson" id="lesson-2">
+        <p class="lesson-num">Lesson 2</p>
+        <h3>Ladder Buys and the Wheel Strategy</h3>
+        <p><b>A ladder</b> splits one buy into smaller ones at lower prices you choose first. Say you plan $500 at $100, $500 at $92 and $500 at $85. If the price reaches $92 and turns around, you've spent $1,000 and your average cost is about $95.83, not $100.</p>
+        <p><b>How it can lose you money.</b> A lower average cost feels like progress, but you've put more money into something that is falling. If it keeps going, you own more of it. So set the most you'll spend, and the floor that gets you out, before the first buy.</p>
+        <p><b>The Wheel</b> uses options. You're paid a small premium to promise to buy 100 shares at a set price. If you end up with the shares, you're paid again to promise to sell them at a higher one.</p>
+        <p><b>How it can lose you money.</b> The premium is small and fixed. Say you collect $1 a share for promising to buy at $50, and the stock falls to $30. You still pay $50. You're down $19 a share, or $1,900 on 100 shares.</p>
+        <div class="quiz">
+            <p class="ask">Your three ladder steps are all bought and the price is still falling. What did the ladder do for you?</p>
+            <div class="quiz-picks"><button type="button" aria-pressed="false">It capped my loss</button><button type="button" aria-pressed="false" data-right>It lowered my average cost, and I now have more money at risk</button><button type="button" aria-pressed="false">It told me when to get out</button></div>
+            <p class="quiz-why" role="status" data-why="Only a floor gives you an exit. A ladder is a plan for buying." data-hint="A ladder only plans the buying. Think about how much you now own, and what would get you out."></p>
+        </div>
+        <p>Next: <a href="/#strategies">see all three strategies step by step</a>, or <a href="/harness.html#wheel">walk through the Wheel with Claude</a>.</p>
+    </article>
+
+    <article class="lesson" id="lesson-3">
+        <p class="lesson-num">Lesson 3</p>
+        <h3>Wall Street Tools, Main Street Values</h3>
+        <p>The arithmetic is the easy part. The hard part is following it on the day. When your floor breaks, there will always be a reason to wait: it might bounce, the news looks fine, you'd rather not take the loss.</p>
+        <p>That's what practice is for. Three habits make it count:</p>
+        <ul>
+            <li><b>Write down why.</b> Add one line to each practice trade. It's hard to remember honestly a month later.</li>
+            <li><b>Don't move a broken floor.</b> Resetting it lower isn't a new plan. It's breaking the old one.</li>
+            <li><b>Score the rule, not the profit.</b> One good result can come from a broken rule, and one bad result from a rule well kept. The dashboard counts how often you followed your floors.</li>
+        </ul>
+        <p>Practice still can't teach you everything. Losing practice money doesn't hurt, and real trades carry taxes and costs that the dashboard leaves out.</p>
+        <div class="quiz">
+            <p class="ask">Your floor was $99 and the price is $98.50. You feel sure it will bounce. What does your rule say?</p>
+            <div class="quiz-picks"><button type="button" aria-pressed="false">Wait one more day</button><button type="button" aria-pressed="false">Set a new floor at $95</button><button type="button" aria-pressed="false" data-right>Exit</button></div>
+            <p class="quiz-why" role="status" data-why="The price is below the floor, so the rule says exit. The choice is still yours." data-hint="Look only at the two numbers: $98.50 is below $99."></p>
+        </div>
+        <p>Next: <a href="/#scenarios-table">see what a floor did in six real crashes</a>, then <a href="/app.html">start your practice account</a>.</p>
+    </article>
+</div>
 </section>
 
 <section class="learn-cta">

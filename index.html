@@ -37,7 +37,7 @@
 }
 
 .hero-inner {
-    max-width: 1200px;
+    max-width: 1152px;
     margin: 0 auto;
     position: relative;
     z-index: 1;
@@ -237,6 +237,22 @@
     font-size: 0.78rem; color: var(--gray-400); font-style: italic;
     margin-top: 14px; line-height: 1.5;
 }
+
+.fl-paths { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.fl-paths + .fl-card { margin-top: 16px; }
+.fl-paths button, .fl-compare button {
+    font-family: 'Inter', sans-serif; cursor: pointer; color: var(--gray-300); min-height: 44px;
+    background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; transition: border-color 0.2s;
+}
+.fl-paths button { padding: 10px 18px; font-size: 0.9rem; font-weight: 600; }
+.fl-paths button:hover, .fl-compare button:hover { border-color: var(--green-bright); }
+.fl-paths button[aria-pressed=true], .fl-compare button[aria-pressed=true] { border-color: var(--green-bright); background: rgba(16,185,129,0.12); color: #fff; }
+.fl-compare-title { font-size: 0.85rem; color: var(--gray-400); margin: 24px 0 10px; }
+.fl-compare { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.fl-compare button { padding: 10px 4px; font-size: 0.8rem; }
+.fl-compare b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; }
+.fl-compare b.good { color: var(--green-bright); } .fl-compare b.bad { color: #f87171; }
+@media (max-width: 480px) { .fl-compare b { font-size: 0.78rem; } .fl-compare { gap: 6px; } }
 
 /* ===== SECTIONS ===== */
 section { padding: 100px 0; }
@@ -522,8 +538,13 @@ a.mini-stat-link:hover > div {
             Set Your Floor
         </div>
         <h2 class="section-title">Drag the floor. Watch where it takes you out.</h2>
-        <p class="section-subtitle">Same made-up price path, same crash at the end. The only thing that changes is how tight you set your trailing stop. Move the slider and replay to see where the floor would have taken you out, and where you'd be if you'd held.</p>
+        <p class="section-subtitle">Pick a made-up market, then move the slider. See where the floor would have taken you out, and where you'd be if you'd held. No single setting wins in all three.</p>
 
+        <div class="fl-paths" role="group" aria-label="Choose a made-up market">
+            <button type="button" data-path="crash" aria-pressed="true">Climb, then crash</button>
+            <button type="button" data-path="dip" aria-pressed="false">Dip, then recover</button>
+            <button type="button" data-path="gap" aria-pressed="false">Overnight drop</button>
+        </div>
         <div class="fl-card reveal">
             <div class="fl-chart-wrap">
                 <svg class="fl-chart" id="fl-chart" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Price path with a trailing floor that ratchets up and triggers an exit">
@@ -531,8 +552,17 @@ a.mini-stat-link:hover > div {
                 </svg>
                 <div class="fl-legend">
                     <span><i class="fl-swatch price"></i> Price</span>
+                    <span><i class="fl-swatch price" style="opacity:0.45"></i> If you'd held</span>
                     <span><i class="fl-swatch floor"></i> Your floor (only moves up)</span>
                     <span><i class="fl-swatch exit"></i> Floor broken, rule says exit</span>
+                </div>
+                <p class="fl-compare-title">Result of each trailing stop on this path</p>
+                <div class="fl-compare" id="fl-compare">
+                    <button type="button" data-pct="5" aria-pressed="false">5%<b></b></button>
+                    <button type="button" data-pct="10" aria-pressed="false">10%<b></b></button>
+                    <button type="button" data-pct="15" aria-pressed="false">15%<b></b></button>
+                    <button type="button" data-pct="20" aria-pressed="false">20%<b></b></button>
+                    <button type="button" data-pct="25" aria-pressed="false">25%<b></b></button>
                 </div>
             </div>
 
@@ -548,12 +578,12 @@ a.mini-stat-link:hover > div {
 
                 <div class="fl-readout">
                     <div class="fl-stat">
-                        <div class="fl-stat-label">Exit price</div>
+                        <div class="fl-stat-label" id="fl-exit-label">Exit price</div>
                         <div class="fl-stat-val neutral" id="fl-exit">$0.00</div>
                         <div class="fl-stat-sub" id="fl-exit-sub">&nbsp;</div>
                     </div>
                     <div class="fl-stat">
-                        <div class="fl-stat-label">Result at exit</div>
+                        <div class="fl-stat-label" id="fl-result-label">Result at exit</div>
                         <div class="fl-stat-val good" id="fl-result">0%</div>
                         <div class="fl-stat-sub">vs. $100 entry</div>
                     </div>
@@ -570,7 +600,7 @@ a.mini-stat-link:hover > div {
                     </button>
                 </div>
 
-                <p class="fl-note">A simulation on one fixed, made-up price path. It isn't market data or a forecast. This path climbs and then crashes, so a tight floor always looks best here. In a market that dips and recovers, a tight floor sells you out early. A trailing stop can't stop losses when the price jumps past it overnight or in a fast fall.</p>
+                <p class="fl-note"><span id="fl-path-note">This path climbs and then crashes, so a tight floor always looks best here. Try the other two before you decide a tight floor is better.</span> All three paths are fixed and made up. They aren't market data or a forecast.</p>
             </div>
         </div>
     </div>

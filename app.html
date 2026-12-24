@@ -82,9 +82,9 @@
 .floor-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; gap: 8px; }
 .floor-row:last-child { border-bottom: none; }
 .floor-ticker { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: white; width: 56px; }
-.floor-pct { font-size: 11px; color: var(--muted); }
+.floor-pct { font-size: 12px; color: var(--muted); }
 .floor-price { font-family: 'JetBrains Mono', monospace; color: var(--gold); font-size: 12px; }
-.floor-btn { font-size: 11px; font-weight: 600; padding: 8px 12px; min-height: 36px; border-radius: 6px; border: none; cursor: pointer; background: rgba(13,148,136,0.15); color: var(--green-lt); transition: background 0.15s; white-space: nowrap; }
+.floor-btn { font-size: 13px; font-weight: 600; padding: 8px 12px; min-height: 36px; border-radius: 6px; border: none; cursor: pointer; background: rgba(13,148,136,0.15); color: var(--green-lt); transition: background 0.15s; white-space: nowrap; }
 .floor-btn:hover { background: rgba(13,148,136,0.3); }
 .floor-form { background: var(--bg); border-radius: 8px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); }
 
@@ -148,10 +148,38 @@
     .pos-table td { border: none; padding: 6px 10px; }
     .pos-table td[data-label]::before { content: attr(data-label); display: block; font-family: 'Inter', sans-serif; font-size: 12px; color: var(--muted); }
 }
+#today { margin-bottom: 16px; border-color: rgba(52,211,153,0.35); }
+.do-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.do-row:last-child { border-bottom: none; padding-bottom: 0; }
+.do-row:first-child { padding-top: 0; }
+.do-row b { color: white; }
+.do-row.now { border-left: 3px solid var(--gold); padding-left: 12px; }
+.do-row .floor-btn, .price-row input { flex-shrink: 0; }
+.price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.price-row label { font-size: 13px; color: white; font-weight: 600; font-family: 'JetBrains Mono', monospace; overflow-wrap: anywhere; }
+.price-row label .sub { display: block; font-family: 'Inter', sans-serif; font-weight: 400; }
+.price-row input { width: 128px; background: var(--bg); border: 1px solid var(--border2); border-radius: 7px; padding: 9px 12px; color: white; font-size: 16px; font-family: 'Inter', sans-serif; }
+.score { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+.score div { font-size: 12px; color: var(--muted); }
+.score b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; color: white; }
+.score b.green { color: var(--green-bright); } .score b.red { color: #f87171; }
+#value-chart { width: 100%; height: auto; display: block; }
+.chart-days { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); margin: 4px 0 8px; }
+.trade-note { flex-basis: 100%; color: var(--dim); overflow-wrap: anywhere; }
+.example-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3); color: #fbbf24; border-radius: 12px; padding: 12px 18px; margin-bottom: 16px; font-size: 14px; }
+.is-example [data-real] { display: none; }
+@media (max-width: 900px) {
+    /* One column: the daily jobs first. */
+    .main-grid { display: flex; flex-direction: column; align-items: stretch; }
+    .col { display: contents; }
+    #price { order: 1; } #positions { order: 2; } #trade { order: 3; } #floors { order: 4; } #ladders { order: 5; } #ask { order: 6; } #results { order: 7; } #trades { order: 8; }
+}
+@media (max-width: 700px) { .score { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .setup-card { padding: 28px 22px; } }
 </style>
 <script src="/site.js"></script>
 <script src="/practice.js" defer></script>
+<script src="/prompts.js" defer></script>
 <script src="/app.js" defer></script>
 </head>
 <body>
@@ -192,29 +220,40 @@
         </div>
         <div id="setup-error" class="error-msg" role="alert" style="margin:0 0 12px;" hidden></div>
         <button class="btn-connect" type="button" data-act="start">Start With $100,000 Practice Money</button>
+        <button class="btn-sm btn-outline" type="button" data-act="example" style="width:100%;margin-top:10px;">Look Around an Example First</button>
         <button class="btn-sm btn-outline" type="button" data-act="load" style="width:100%;margin-top:10px;">Load a Saved Copy</button>
         <p class="setup-link">New to this? <a href="/learn.html">Take the three lessons</a></p>
     </div>
 </div>
 
 <div id="dashboard" hidden>
+    <div class="example-bar" id="example-bar" hidden>
+        <span><b>This is an example.</b> The stocks and prices are made up, and nothing you do here is saved.</span>
+        <button class="btn-sm btn-green" type="button" data-act="start">Start My Own</button>
+    </div>
     <div class="dash-head">
         <h1>Practice Account</h1>
         <span id="market-status-pill" class="market-pill market-closed"></span>
         <div class="dash-actions">
             <button class="btn-sm btn-green" type="button" data-act="copy">Copy for Claude</button>
-            <button class="btn-sm btn-outline" type="button" data-act="save">Save a Copy</button>
-            <button class="btn-sm btn-outline" type="button" data-act="load">Load a Copy</button>
-            <button class="btn-sm btn-outline" type="button" data-act="reset">Start Over</button>
+            <button class="btn-sm btn-outline" type="button" data-act="undo" id="undo-btn">Undo</button>
+            <button class="btn-sm btn-outline" type="button" data-act="save" data-real>Save a Copy</button>
+            <button class="btn-sm btn-outline" type="button" data-act="load" data-real>Load a Copy</button>
+            <button class="btn-sm btn-outline" type="button" data-act="reset" data-real>Start Over</button>
         </div>
     </div>
-    <p class="dash-note">Saved in this browser only, and some browsers clear it if you stay away, so save a copy now and then. Prompts for Claude are on the <a href="/harness.html">Harness</a> page.</p>
+    <p class="dash-note" data-real>Saved in this browser only, and some browsers clear it if you stay away, so save a copy now and then. Prompts for Claude are on the <a href="/harness.html">Harness</a> page.</p>
 
     <div class="stat-bar">
         <div class="stat-card"><div class="stat-label">Practice Value</div><div class="stat-value" id="stat-equity"></div></div>
         <div class="stat-card"><div class="stat-label">Practice Cash</div><div class="stat-value" id="stat-cash"></div></div>
         <div class="stat-card"><div class="stat-label">Open Gain/Loss</div><div class="stat-value" id="stat-pnl"></div></div>
         <div class="stat-card"><div class="stat-label">vs $100K Start</div><div class="stat-value" id="stat-vs-start"></div></div>
+    </div>
+
+    <div class="panel" id="today">
+        <div class="panel-header"><h2 class="panel-title">What Your Rules Say</h2><span class="sub" id="today-count"></span></div>
+        <div class="panel-body" id="today-body"></div>
     </div>
 
     <div class="main-grid">
@@ -236,10 +275,13 @@
                     <div id="floors-list"></div>
                 </div>
             </div>
+            <div class="panel" id="results">
+                <div class="panel-header"><h2 class="panel-title">Results and Rules</h2></div>
+                <div class="panel-body" id="results-body"></div>
+            </div>
             <div class="panel" id="trades">
                 <div class="panel-header">
                     <h2 class="panel-title">Practice Trades</h2>
-                    <button class="refresh-btn" type="button" data-act="undo" id="undo-btn">Undo Last Trade</button>
                 </div>
                 <div id="trades-body" class="panel-body"></div>
             </div>
@@ -247,14 +289,15 @@
 
         <div class="col">
             <div class="panel" id="price">
-                <div class="panel-header"><h2 class="panel-title">Update a Price</h2></div>
+                <div class="panel-header"><h2 class="panel-title">Update Prices</h2></div>
                 <form class="panel-body" id="price-form" novalidate>
                     <p class="panel-help">Floors and ladders only see the prices you enter here or in a trade.</p>
+                    <div id="price-rows"></div>
                     <div class="two">
-                        <div class="form-row"><label for="p-symbol">Symbol</label><input id="p-symbol" type="text" placeholder="Symbol" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" list="held"></div>
+                        <div class="form-row"><label for="p-symbol">Other symbol</label><input id="p-symbol" type="text" placeholder="Symbol" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" list="held"></div>
                         <div class="form-row"><label for="p-price">Price now</label><input type="number" inputmode="decimal" id="p-price" placeholder="0.00" min="0.0001" step="any"></div>
                     </div>
-                    <button class="btn-buy" type="submit">Update Price</button>
+                    <button class="btn-buy" type="submit">Update Prices</button>
                 </form>
             </div>
             <div class="panel" id="trade">
@@ -269,8 +312,19 @@
                         <div class="form-row"><label for="t-qty">Shares</label><input type="number" inputmode="decimal" id="t-qty" placeholder="10" min="0.000001" step="any"></div>
                         <div class="form-row"><label for="t-price">Price per share</label><input type="number" inputmode="decimal" id="t-price" placeholder="0.00" min="0.0001" step="any"></div>
                     </div>
+                    <div class="form-row" id="t-floor-row"><label for="t-floor">Floor: trail % (optional)</label><input type="number" inputmode="decimal" id="t-floor" placeholder="10" min="1" max="50" step="any"></div>
+                    <div class="form-row"><label for="t-note">Why? (optional)</label><input type="text" id="t-note" maxlength="200" autocomplete="off" placeholder="One line for the weekly review"></div>
                     <p class="panel-help" id="t-total" aria-live="polite">Saved in this browser. Nothing is sent to a brokerage.</p>
                     <button id="trade-btn" class="btn-buy" type="submit">Record Practice Buy</button>
+                </form>
+            </div>
+            <div class="panel" id="ask">
+                <div class="panel-header"><h2 class="panel-title">Ask Claude</h2></div>
+                <form class="panel-body" id="ask-form" novalidate>
+                    <p class="panel-help">Copies the house rules, your question and your whole account in one go. Paste it into any Claude chat.</p>
+                    <div class="form-row"><label for="ask-q">Question</label><select id="ask-q"></select></div>
+                    <div class="form-row" id="ask-own-row" hidden><label for="ask-own">Your question</label><input type="text" id="ask-own" maxlength="500" autocomplete="off"></div>
+                    <button class="btn-buy" type="submit">Copy Question and Account</button>
                 </form>
             </div>
             <div class="panel" id="ladders">

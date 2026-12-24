@@ -22,12 +22,12 @@ Set at the exact peak, checked once a day, sold at the first closing price below
 Figures: daily closing prices from Yahoo Finance, read December 24, 2026, without dividends or trading costs. These events were chosen because they were crashes, and nobody sets a floor at the exact peak. After the 2020 crash the S&P 500 closed above its old high on August 18, 2020, so someone who stayed out missed the recovery. Naming a company here isn't a suggestion to buy or sell it.
 
 ## Pages
-- [Try the floor simulator](https://floorpricer.com/#floor-lab): Drag a trailing stop from 3% to 25% on a fixed, made-up price path and see where it takes you out.
+- [Try the floor simulator](https://floorpricer.com/#floor-lab): Pick one of three made-up markets (a crash, a dip that recovers, an overnight drop), drag a trailing stop from 3% to 25% and see where it takes you out.
 - [Read the three strategies](https://floorpricer.com/#strategies): Trailing stop, ladder buy and the Wheel, step by step, with how each can lose money.
 - [See six real crashes with a 15% floor](https://floorpricer.com/#scenarios-table): Daily closing prices: where a 15% trailing stop set at the peak would have got out.
-- [Take the three lessons](https://floorpricer.com/learn.html): The order to learn in, and how to start with practice money.
+- [Take the three lessons](https://floorpricer.com/learn.html): Trailing stops, ladders and the Wheel, and keeping a rule, each with how it can lose money and a practice question.
 - [Copy the house rules and prompts for Claude](https://floorpricer.com/harness.html): Nine checks and five workflows for a practice account you paste in.
-- [Use the practice dashboard](https://floorpricer.com/app.html): Record practice trades, set floors, plan ladders and copy the account as text. Saved in the browser only.
+- [Use the practice dashboard](https://floorpricer.com/app.html): Record practice trades with a note, set floors, plan ladders, see what your rules say and whether you followed them. Saved in the browser only. Has a made-up example to look around first.
 
 ## Risk
 All investing involves risk, including losing everything you put in. Trailing stops don't guarantee a profit. Practice results are hypothetical and leave out trading costs and taxes. AI assistants make mistakes, so check their work. Published by Blaine Warkentine, MD (not a practicing physician). General information; not financial, tax or legal advice.
