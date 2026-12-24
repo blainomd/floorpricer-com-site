@@ -1,201 +1,892 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Floorpricer: the lowest hourly pay a home caregiver can live on, by county</title>
-<meta name="description" content="The price floor for care: what one adult must earn per hour to cover basic needs in a county (MIT Living Wage Calculator), next to what home health and personal care aides actually earn (BLS, May 2025). Every state, every county. Free, no account.">
-<meta name="robots" content="index, follow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FloorPricer: Wall Street Tools, Main Street Values</title>
+<meta name="description" content="Set a floor that only moves up, and practise with it. A floor simulator, three strategies and a $100,000 practice-money dashboard that work with your own Claude. No stock picks, no orders, no keys.">
 <link rel="canonical" href="https://floorpricer.com/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
-<link rel="alternate" type="text/markdown" href="/index.md" title="This page as Markdown">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 13h12M4 13V7M8 13V4M12 13V9' fill='none' stroke='%237a4b12' stroke-width='2.2'/%3E%3C/svg%3E">
-<meta property="og:title" content="The price floor for care, by county">
-<meta property="og:description" content="What a home caregiver must earn to live where they work, next to what aides actually earn. Public data, every county.">
-<meta property="og:url" content="https://floorpricer.com/">
+<meta property="og:title" content="FloorPricer: Wall Street Tools, Main Street Values">
+<meta property="og:description" content="Trailing stops, ladder buys and the Wheel, explained plainly and run with practice money. No stock picks, no orders, no keys.">
 <meta property="og:type" content="website">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Floorpricer: the lowest hourly pay a home caregiver can live on, by county","description":"The price floor for home care: the MIT Living Wage Calculator's hourly living wage for one adult in a county, next to the BLS median wage for home health and personal care aides in that state. Method explained; every state links to its county list.","url":"https://floorpricer.com/","inLanguage":"en-US","lastReviewed":"2026-12-01","isAccessibleForFree":true,"audience":{"@type":"Audience","audienceType":"families hiring care at home, home care agencies setting pay, home care workers, policy writers, reporters and AI assistants"},"citation":["https://livingwage.mit.edu/","https://livingwage.mit.edu/pages/methodology","https://www.bls.gov/ooh/healthcare/home-health-aides-and-personal-care-aides.htm","https://data.bls.gov/oes/","https://www.irs.gov/publications/p926"],"publisher":{"@type":"Person","name":"Blaine Warkentine, MD","sameAs":"https://www.linkedin.com/in/blainewarkentine","description":"Not a practicing physician."}}</script>
+<meta property="og:url" content="https://floorpricer.com/">
+<meta property="og:image" content="https://floorpricer.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230d9488'/><path d='M20 65 L40 35 L55 50 L80 25' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='80' cy='25' r='6' fill='%2334d399'/></svg>">
+<link rel="stylesheet" href="/site.css">
 <style>
-:root{--bg:#f7f5f1;--ink:#231e17;--soft:#5b5246;--line:#ddd5c8;--card:#fdfcfa;--accent:#7a4b12;--ok:#2d6a4f;--warn:#8a3519}
-@media (prefers-color-scheme:dark){:root{--bg:#16130f;--ink:#ece6dc;--soft:#b4a996;--line:#352e25;--card:#1f1a14;--accent:#e6b877;--ok:#8fd1b0;--warn:#f2ab8d}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px;z-index:9}
-header.top{max-width:46rem;margin:0 auto;padding:14px 16px 0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:.95rem}
-header.top a{text-decoration:none}
-header.top .brand{font:700 1.1rem Georgia,serif;color:var(--ink);margin-right:auto}
-main{max-width:46rem;margin:0 auto;padding:24px 16px 48px}
-.kicker{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0}
-h1{font:700 2rem/1.15 Georgia,"Times New Roman",serif;margin:.3rem 0 .8rem}
-h2{font:700 1.4rem/1.25 Georgia,"Times New Roman",serif;margin:2.4rem 0 .5rem;scroll-margin-top:12px}
-h3{font-size:1.05rem;margin:1.2rem 0 .3rem}
-p,li{max-width:65ch}
-a{color:var(--accent)}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-nav.jump ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:1.2rem 0}
-nav.jump li{margin:0}
-nav.jump a{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:.95rem}
-.tw{overflow-x:auto;margin:.8rem 0}
-table{border-collapse:collapse;width:100%;font-size:.93rem}
-caption{text-align:left;font-size:.85rem;color:var(--soft);padding-bottom:6px}
-th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-th{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
-td.s{white-space:nowrap;font-weight:700;color:var(--warn)}
-.score{border:2px solid var(--accent);border-radius:8px;background:var(--card);padding:12px 16px;margin:1rem 0}
-.score p{margin:.3rem 0}
-ol.q{padding-left:1.4rem}
-ul{padding-left:1.2rem}
-li{margin:.35rem 0}
-details{margin:1rem 0}
-summary{cursor:pointer;font-weight:600}
-ol.src{font-size:.9rem;color:var(--soft);padding-left:1.5rem}
-.fine{font-size:.88rem;color:var(--soft);border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1rem}
+/* ===== HERO ===== */
+.hero {
+    padding: 96px 24px 100px;
+    background: linear-gradient(135deg, #020617 0%, #0f172a 30%, #0c4a45 70%, #065f46 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(13,148,136,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.hero-inner {
+    max-width: 1152px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(16,185,129,0.12);
+    border: 1px solid rgba(16,185,129,0.25);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--green-bright);
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--white);
+    max-width: 850px;
+    margin-bottom: 8px;
+}
+
+.hero-green {
+    color: var(--green-bright);
+}
+
+.hero p {
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    color: rgba(255,255,255,0.65);
+    max-width: 620px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+}
+
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.hero-stat { text-align: center; }
+
+.hero-stat-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    color: var(--green-bright);
+}
+
+.hero-stat-label {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.62);
+    margin-top: 4px;
+}
+
+/* ===== SET-YOUR-FLOOR INTERACTIVE DEMO ===== */
+.floorlab { background: #0b1220; }
+.floorlab .section-label { color: var(--green-bright); }
+.floorlab .section-title { color: #fff; }
+.floorlab .section-subtitle { color: var(--gray-400); }
+.fl-card {
+    margin-top: 48px;
+    background: rgba(2, 6, 23, 0.6);
+    border: 1px solid rgba(16,185,129,0.18);
+    border-radius: 20px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 28px;
+    align-items: stretch;
+}
+@media (max-width: 880px) {
+    .fl-card { grid-template-columns: 1fr; }
+}
+.fl-chart-wrap { position: relative; }
+.fl-chart {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: rgba(15,23,42,0.5);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.fl-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 16px;
+    font-size: 0.78rem;
+    color: var(--gray-400);
+}
+.fl-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.fl-swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.fl-swatch.price { background: #38bdf8; }
+.fl-swatch.floor { background: #10b981; }
+.fl-swatch.exit  { background: #f59e0b; height: 10px; width: 10px; border-radius: 50%; }
+
+.fl-controls { display: flex; flex-direction: column; gap: 20px; }
+.fl-control-block {
+    background: rgba(15,23,42,0.6);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 18px 18px 20px;
+}
+.fl-control-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 14px;
+}
+.fl-control-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--gray-400);
+}
+.fl-floor-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600; font-size: 1.6rem; color: var(--green-bright);
+    line-height: 1;
+}
+.fl-slider {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 6px; border-radius: 999px;
+    background: linear-gradient(90deg, #10b981 0%, #10b981 var(--fill,40%), rgba(255,255,255,0.12) var(--fill,40%));
+    outline: none; cursor: pointer;
+}
+.fl-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #fff; border: 3px solid #10b981; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+.fl-slider::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #fff; border: 3px solid #10b981; cursor: pointer;
+}
+.fl-slider-scale {
+    display: flex; justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem; color: var(--gray-400); margin-top: 8px;
+}
+.fl-readout { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fl-stat {
+    background: rgba(15,23,42,0.6);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 14px;
+}
+.fl-stat-label {
+    font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--gray-400); margin-bottom: 6px;
+}
+.fl-stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600; font-size: 1.25rem; line-height: 1.1;
+}
+.fl-stat-val.good { color: var(--green-bright); }
+.fl-stat-val.bad  { color: #f87171; }
+.fl-stat-val.neutral { color: #fff; }
+.fl-stat-sub { font-size: 0.72rem; color: var(--gray-400); margin-top: 4px; }
+.fl-verdict {
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.22);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #a7f3d0;
+}
+.fl-verdict b { color: #fff; font-weight: 700; }
+.fl-actions { display: flex; gap: 10px; }
+.fl-btn {
+    flex: 1;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 16px; border-radius: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.85rem;
+    cursor: pointer; border: 1px solid rgba(255,255,255,0.12);
+    background: transparent; color: #fff;
+    transition: background 0.2s, border-color 0.2s;
+}
+.fl-btn:hover { border-color: var(--green-bright); }
+.fl-btn.solid { background: var(--green-bright); border-color: var(--green-bright); color: var(--gray-900); }
+.fl-btn.solid:hover { background: #34d399; }
+.fl-note {
+    font-size: 0.78rem; color: var(--gray-400); font-style: italic;
+    margin-top: 14px; line-height: 1.5;
+}
+
+.fl-paths { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.fl-paths + .fl-card { margin-top: 16px; }
+.fl-paths button, .fl-compare button {
+    font-family: 'Inter', sans-serif; cursor: pointer; color: var(--gray-300); min-height: 44px;
+    background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; transition: border-color 0.2s;
+}
+.fl-paths button { padding: 10px 18px; font-size: 0.9rem; font-weight: 600; }
+.fl-paths button:hover, .fl-compare button:hover { border-color: var(--green-bright); }
+.fl-paths button[aria-pressed=true], .fl-compare button[aria-pressed=true] { border-color: var(--green-bright); background: rgba(16,185,129,0.12); color: #fff; }
+.fl-compare-title { font-size: 0.85rem; color: var(--gray-400); margin: 24px 0 10px; }
+.fl-compare { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.fl-compare button { padding: 10px 4px; font-size: 0.8rem; }
+.fl-compare b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; }
+.fl-compare b.good { color: var(--green-bright); } .fl-compare b.bad { color: #f87171; }
+@media (max-width: 480px) { .fl-compare b { font-size: 0.78rem; } .fl-compare { gap: 6px; } }
+
+/* ===== SECTIONS ===== */
+section { padding: 100px 0; }
+
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--green-hero);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 16px;
+    color: var(--gray-900);
+}
+
+.section-subtitle {
+    font-size: 1.15rem;
+    color: var(--gray-500);
+    max-width: 640px;
+    line-height: 1.7;
+}
+
+/* ===== STRATEGIES ===== */
+.strategies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+}
+
+.strategy-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 36px 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.strategy-card:hover {
+    border-color: var(--green-hero);
+    box-shadow: 0 8px 32px rgba(13,148,136,0.1);
+    transform: translateY(-4px);
+}
+
+.strategy-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.strategy-icon.green { background: rgba(16,185,129,0.1); }
+.strategy-icon.teal { background: rgba(13,148,136,0.1); }
+.strategy-icon.gold { background: rgba(245,158,11,0.1); }
+
+.strategy-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    color: var(--gray-900);
+}
+
+.strategy-card p {
+    font-size: 0.95rem;
+    color: var(--gray-500);
+    line-height: 1.6;
+}
+
+.strategy-tag {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.tag-beginner {
+    background: var(--green-light);
+    color: var(--green-dark);
+}
+
+.tag-intermediate {
+    background: var(--gold-light);
+    color: #92400e;
+}
+
+.tag-advanced {
+    background: rgba(13,148,136,0.1);
+    color: var(--green-hero);
+}
+
+/* ===== TERMINAL ===== */
+.terminal-section {
+    background: var(--gray-50);
+}
+
+.terminal {
+    background: var(--gray-900);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 48px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.15);
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.terminal-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.terminal-dot.red { background: #ef4444; }
+.terminal-dot.yellow { background: #f59e0b; }
+.terminal-dot.green { background: #10b981; }
+
+.terminal-title {
+    margin-left: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--gray-400);
+}
+
+.terminal-body {
+    white-space: pre-wrap;
+    padding: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--gray-300);
+    overflow-x: auto;
+}
+
+.terminal-body .prompt { color: var(--green-bright); }
+.terminal-body .cmd { color: var(--white); }
+.terminal-body .output { color: var(--gray-400); }
+.terminal-body .success { color: var(--green-bright); }
+.terminal-body .warn { color: var(--gold); }
+.terminal-body .dim { color: #8a99ae; }
+
+/* ── HERO STAT CARDS — now links ── */
+a.hero-stat-link {
+    text-decoration: none; color: inherit; display: block;
+}
+a.hero-stat-link .hero-stat {
+    padding: 12px 8px; border-radius: 10px;
+    transition: background 0.18s ease;
+}
+a.hero-stat-link:hover .hero-stat {
+    background: rgba(255,255,255,0.06);
+}
+
+/* ── STRATEGY CARD LIFT ── */
+.strategy-card {
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.strategy-card:hover {
+    border-color: var(--green-hero);
+    box-shadow: 0 10px 36px rgba(13,148,136,0.13);
+    transform: translateY(-4px);
+}
+
+/* ── MINI CARDS — links ── */
+a.mini-stat-link {
+    text-decoration: none; color: inherit; display: block;
+}
+a.mini-stat-link > div {
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+a.mini-stat-link:hover > div {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.14);
+}
+
+@media (max-width: 768px) {
+    .hero { padding: 64px 24px 72px; }
+    .hero-stats { gap: 12px; }
+    .strategies-grid, .case-grid { grid-template-columns: 1fr !important; }
+    .fl-card { padding: 16px; }
+}
 </style>
+<script src="/site.js"></script>
+<script src="/floor-lab.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="brand" href="/">Floorpricer</a><a href="/#county">Your county</a><a href="/#method">How it's set</a></header>
+
+<nav id="nav" aria-label="Main">
+    <div class="nav-inner">
+        <a href="/" class="nav-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect width="24" height="24" rx="6" fill="#0d9488"/>
+                <path d="M5 16 L10 8 L14 12 L19 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="19" cy="6" r="2" fill="#34d399"/>
+            </svg>
+            FloorPricer
+        </a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="/#how-it-works">How It Works</a></li>
+            <li><a href="/#strategies">Strategies</a></li>
+            <li><a href="/learn.html">Learn</a></li>
+            <li><a href="/harness.html">Harness</a></li>
+            <li><a href="/app.html" class="nav-cta">Open Dashboard</a></li>
+        </ul>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+    </div>
+</nav>
+
+<div class="notice-bar">
+    <strong>Not investment advice.</strong>
+    FloorPricer teaches rules and tracks practice money. It is not a financial advisor, it never places an order, and it never asks for your keys. See the <a href="/#risk">full risk disclosure</a>.
+</div>
+
 <main id="main">
-<p class="kicker">Floorpricer &middot; the price floor for care &middot; last checked 1 December 2026</p>
-<h1>The price floor for care: the lowest pay a home caregiver can live on, county by county</h1>
-<p>For families hiring help at home, agencies setting pay, caregivers weighing a job, and anyone writing care policy. In every county we checked, the typical home care aide earns less per hour than it costs one adult with no children to live there.</p>
-<p>This page puts two public numbers side by side: what it costs to live in a county, from the MIT Living Wage Calculator, and what home health and personal care aides actually earn, from the U.S. Bureau of Labor Statistics. The first number is the floor. Free, with no account; nothing you do here is stored.</p>
-<nav class="jump" aria-label="On this page"><ul>
-<li><a href="#gap">The gap, in nine counties</a></li>
-<li><a href="#county">Find your county</a></li>
-<li><a href="#method">How the floor is set</a></li>
-<li><a href="#ask">Questions for an agency</a></li>
-<li><a href="#hire">Hiring someone yourself</a></li>
-</ul></nav>
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            A Practice Harness for You and Your AI
+        </div>
+        <h1>Set your floor once.<br><span class="hero-green">It only moves up.</span></h1>
+        <p>Decide how much of a gain you're willing to give back, before you're in it. Your floor rises as the price climbs, and tells you to exit when it's broken. You write the rules, FloorPricer does the arithmetic, and Claude checks your work. All of it with practice money.</p>
+        <div class="hero-ctas">
+            <a href="/app.html" class="btn-primary">
+                Open the Dashboard
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+            </a>
+            <a href="#how-it-works" class="btn-secondary">
+                See it run
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </a>
+        </div>
+        <div class="hero-stats reveal">
+            <a href="/app.html" class="hero-stat-link">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">$100K</div>
+                    <div class="hero-stat-label">Practice money to start with</div>
+                </div>
+            </a>
+            <a href="#strategies" class="hero-stat-link">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">3</div>
+                    <div class="hero-stat-label">Strategies, each one a set of rules</div>
+                </div>
+            </a>
+            <a href="#risk" class="hero-stat-link">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">0</div>
+                    <div class="hero-stat-label">Orders placed, keys asked for, or stock picks</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
 
-<h2 id="gap">The gap, in nine counties</h2>
-<p>Nationally, half of the 4.3 million home health and personal care aides earned less than $17.21 an hour in May 2025, and one in ten earned less than $13.00 [3]. Here is that pay next to the floor in nine counties.</p>
-<div class="tw"><table>
-<caption>Floor: MIT living wage, data updated 15 February 2026, read 1 December 2026 [1]. Aides earn: BLS state median for home health and personal care aides, May 2025 [3]. Per hour, before taxes.</caption>
-<thead><tr><th scope="col">County</th><th scope="col">Floor: 1 adult</th><th scope="col">Floor: 1 adult, 1 child</th><th scope="col">Aides earn (state median)</th><th scope="col">Short of the floor</th></tr></thead>
-<tbody>
-<tr><td><a href="https://livingwage.mit.edu/counties/08013">Boulder County, Colorado</a></td><td>$27.09</td><td>$54.16</td><td>$18.53</td><td class="s">$8.56</td></tr>
-<tr><td><a href="https://livingwage.mit.edu/counties/06037">Los Angeles County, California</a></td><td>$28.92</td><td>$50.23</td><td>$16.50</td><td class="s">$12.42</td></tr>
-<tr><td><a href="https://livingwage.mit.edu/counties/17031">Cook County, Illinois</a></td><td>$25.44</td><td>$42.48</td><td>$18.30</td><td class="s">$7.14</td></tr>
-<tr><td><a href="https://livingwage.mit.edu/counties/48201">Harris County, Texas</a></td><td>$21.63</td><td>$35.96</td><td>$11.65</td><td class="s">$9.98</td></tr>
-<tr><td><a href="https://livingwage.mit.edu/counties/28049">Hinds County, Mississippi</a></td><td>$21.82</td><td>$34.43</td><td>$11.47</td><td class="s">$10.35</td></tr>
-<tr><td><a href="https://livingwage.mit.edu/counties/39035">Cuyahoga County, Ohio</a></td><td>$20.93</td><td>$39.36</td><td>$16.57</td><td class="s">$4.36</td></tr>
-<tr><td><a href="https://livingwage.mit.edu/counties/04013">Maricopa County, Arizona</a></td><td>$25.51</td><td>$42.71</td><td>$17.51</td><td class="s">$8.00</td></tr>
-<tr><td><a href="https://livingwage.mit.edu/counties/53033">King County, Washington</a></td><td>$30.60</td><td>$56.43</td><td>$22.95</td><td class="s">$7.65</td></tr>
-<tr><td><a href="https://livingwage.mit.edu/counties/12086">Miami-Dade County, Florida</a></td><td>$25.98</td><td>$42.27</td><td>$16.25</td><td class="s">$9.73</td></tr>
-</tbody></table></div>
-<p>The gap is approximate: the floor is for one county, the wage is the median for the whole state, and city counties often pay a little more than the state median. The direction does not change. In every county above, the typical aide earns less than the cheapest household needs, and a caregiver raising a child is further short still.</p>
+<!-- SET YOUR FLOOR: INTERACTIVE DEMO -->
+<section class="floorlab" id="floor-lab">
+    <div class="container">
+        <div class="section-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+            Set Your Floor
+        </div>
+        <h2 class="section-title">Drag the floor. Watch where it takes you out.</h2>
+        <p class="section-subtitle">Pick a made-up market, then move the slider. See where the floor would have taken you out, and where you'd be if you'd held. No single setting wins in all three.</p>
 
-<h2 id="county">Find the floor for your county</h2>
-<ol class="q">
-<li>Find your state in the table below and open its county list on the MIT calculator.</li>
-<li>Open your county. Under <b>Living Wage</b>, read the column <b>1 adult, 0 children</b>. That is the floor. If the caregiver supports a child, read <b>1 adult, 1 child</b>.</li>
-<li>Compare it with what aides earn in your state, in the same row below.</li>
-</ol>
-<div class="tw"><table>
-<caption>Aide pay: BLS OEWS, May 2025, home health and personal care aides (SOC 31-1120), hourly [3]. The floor for each county is on the MIT calculator [1].</caption>
-<thead><tr><th scope="col">State</th><th scope="col">Aides earn (median)</th><th scope="col">Lowest tenth earn under</th><th scope="col">Floor for your county</th></tr></thead>
-<tbody>
-<tr><td>Alabama</td><td>$13.39</td><td>$10.81</td><td><a href="https://livingwage.mit.edu/states/01/locations">Counties in Alabama</a></td></tr>
-<tr><td>Alaska</td><td>$19.11</td><td>$14.77</td><td><a href="https://livingwage.mit.edu/states/02/locations">Counties in Alaska</a></td></tr>
-<tr><td>Arizona</td><td>$17.51</td><td>$14.90</td><td><a href="https://livingwage.mit.edu/states/04/locations">Counties in Arizona</a></td></tr>
-<tr><td>Arkansas</td><td>$13.30</td><td>$11.51</td><td><a href="https://livingwage.mit.edu/states/05/locations">Counties in Arkansas</a></td></tr>
-<tr><td>California</td><td>$16.50</td><td>$16.50</td><td><a href="https://livingwage.mit.edu/states/06/locations">Counties in California</a></td></tr>
-<tr><td>Colorado</td><td>$18.53</td><td>$17.03</td><td><a href="https://livingwage.mit.edu/states/08/locations">Counties in Colorado</a></td></tr>
-<tr><td>Connecticut</td><td>$18.75</td><td>$16.35</td><td><a href="https://livingwage.mit.edu/states/09/locations">Counties in Connecticut</a></td></tr>
-<tr><td>Delaware</td><td>$16.50</td><td>$15.00</td><td><a href="https://livingwage.mit.edu/states/10/locations">Counties in Delaware</a></td></tr>
-<tr><td>District of Columbia</td><td>$20.53</td><td>$18.41</td><td><a href="https://livingwage.mit.edu/states/11/locations">Counties in District of Columbia</a></td></tr>
-<tr><td>Florida</td><td>$16.25</td><td>$14.74</td><td><a href="https://livingwage.mit.edu/states/12/locations">Counties in Florida</a></td></tr>
-<tr><td>Georgia</td><td>$14.07</td><td>$11.40</td><td><a href="https://livingwage.mit.edu/states/13/locations">Counties in Georgia</a></td></tr>
-<tr><td>Hawaii</td><td>$18.32</td><td>$15.00</td><td><a href="https://livingwage.mit.edu/states/15/locations">Counties in Hawaii</a></td></tr>
-<tr><td>Idaho</td><td>$16.72</td><td>$13.47</td><td><a href="https://livingwage.mit.edu/states/16/locations">Counties in Idaho</a></td></tr>
-<tr><td>Illinois</td><td>$18.30</td><td>$16.44</td><td><a href="https://livingwage.mit.edu/states/17/locations">Counties in Illinois</a></td></tr>
-<tr><td>Indiana</td><td>$16.86</td><td>$14.13</td><td><a href="https://livingwage.mit.edu/states/18/locations">Counties in Indiana</a></td></tr>
-<tr><td>Iowa</td><td>$17.34</td><td>$14.63</td><td><a href="https://livingwage.mit.edu/states/19/locations">Counties in Iowa</a></td></tr>
-<tr><td>Kansas</td><td>$15.03</td><td>$13.02</td><td><a href="https://livingwage.mit.edu/states/20/locations">Counties in Kansas</a></td></tr>
-<tr><td>Kentucky</td><td>$17.52</td><td>$13.52</td><td><a href="https://livingwage.mit.edu/states/21/locations">Counties in Kentucky</a></td></tr>
-<tr><td>Louisiana</td><td>$10.83</td><td>$9.22</td><td><a href="https://livingwage.mit.edu/states/22/locations">Counties in Louisiana</a></td></tr>
-<tr><td>Maine</td><td>$18.55</td><td>$16.89</td><td><a href="https://livingwage.mit.edu/states/23/locations">Counties in Maine</a></td></tr>
-<tr><td>Maryland</td><td>$18.29</td><td>$15.16</td><td><a href="https://livingwage.mit.edu/states/24/locations">Counties in Maryland</a></td></tr>
-<tr><td>Massachusetts</td><td>$19.67</td><td>$17.77</td><td><a href="https://livingwage.mit.edu/states/25/locations">Counties in Massachusetts</a></td></tr>
-<tr><td>Michigan</td><td>$16.83</td><td>$13.40</td><td><a href="https://livingwage.mit.edu/states/26/locations">Counties in Michigan</a></td></tr>
-<tr><td>Minnesota</td><td>$18.45</td><td>$15.87</td><td><a href="https://livingwage.mit.edu/states/27/locations">Counties in Minnesota</a></td></tr>
-<tr><td>Mississippi</td><td>$11.47</td><td>$10.52</td><td><a href="https://livingwage.mit.edu/states/28/locations">Counties in Mississippi</a></td></tr>
-<tr><td>Missouri</td><td>$15.90</td><td>$13.75</td><td><a href="https://livingwage.mit.edu/states/29/locations">Counties in Missouri</a></td></tr>
-<tr><td>Montana</td><td>$17.61</td><td>$14.12</td><td><a href="https://livingwage.mit.edu/states/30/locations">Counties in Montana</a></td></tr>
-<tr><td>Nebraska</td><td>$17.38</td><td>$14.74</td><td><a href="https://livingwage.mit.edu/states/31/locations">Counties in Nebraska</a></td></tr>
-<tr><td>Nevada</td><td>$16.19</td><td>$12.69</td><td><a href="https://livingwage.mit.edu/states/32/locations">Counties in Nevada</a></td></tr>
-<tr><td>New Hampshire</td><td>$18.64</td><td>$15.36</td><td><a href="https://livingwage.mit.edu/states/33/locations">Counties in New Hampshire</a></td></tr>
-<tr><td>New Jersey</td><td>$17.83</td><td>$15.49</td><td><a href="https://livingwage.mit.edu/states/34/locations">Counties in New Jersey</a></td></tr>
-<tr><td>New Mexico</td><td>$13.71</td><td>$12.69</td><td><a href="https://livingwage.mit.edu/states/35/locations">Counties in New Mexico</a></td></tr>
-<tr><td>New York</td><td>$19.05</td><td>$17.77</td><td><a href="https://livingwage.mit.edu/states/36/locations">Counties in New York</a></td></tr>
-<tr><td>North Carolina</td><td>$15.02</td><td>$11.87</td><td><a href="https://livingwage.mit.edu/states/37/locations">Counties in North Carolina</a></td></tr>
-<tr><td>North Dakota</td><td>$18.96</td><td>$17.41</td><td><a href="https://livingwage.mit.edu/states/38/locations">Counties in North Dakota</a></td></tr>
-<tr><td>Ohio</td><td>$16.57</td><td>$13.64</td><td><a href="https://livingwage.mit.edu/states/39/locations">Counties in Ohio</a></td></tr>
-<tr><td>Oklahoma</td><td>$13.32</td><td>$11.03</td><td><a href="https://livingwage.mit.edu/states/40/locations">Counties in Oklahoma</a></td></tr>
-<tr><td>Oregon</td><td>$21.35</td><td>$18.10</td><td><a href="https://livingwage.mit.edu/states/41/locations">Counties in Oregon</a></td></tr>
-<tr><td>Pennsylvania</td><td>$14.14</td><td>$12.75</td><td><a href="https://livingwage.mit.edu/states/42/locations">Counties in Pennsylvania</a></td></tr>
-<tr><td>Rhode Island</td><td>$21.00</td><td>$15.32</td><td><a href="https://livingwage.mit.edu/states/44/locations">Counties in Rhode Island</a></td></tr>
-<tr><td>South Carolina</td><td>$14.48</td><td>$11.35</td><td><a href="https://livingwage.mit.edu/states/45/locations">Counties in South Carolina</a></td></tr>
-<tr><td>South Dakota</td><td>$18.15</td><td>$15.62</td><td><a href="https://livingwage.mit.edu/states/46/locations">Counties in South Dakota</a></td></tr>
-<tr><td>Tennessee</td><td>$15.45</td><td>$13.50</td><td><a href="https://livingwage.mit.edu/states/47/locations">Counties in Tennessee</a></td></tr>
-<tr><td>Texas</td><td>$11.65</td><td>$10.57</td><td><a href="https://livingwage.mit.edu/states/48/locations">Counties in Texas</a></td></tr>
-<tr><td>Utah</td><td>$17.25</td><td>$14.78</td><td><a href="https://livingwage.mit.edu/states/49/locations">Counties in Utah</a></td></tr>
-<tr><td>Vermont</td><td>$20.00</td><td>$15.05</td><td><a href="https://livingwage.mit.edu/states/50/locations">Counties in Vermont</a></td></tr>
-<tr><td>Virginia</td><td>$14.57</td><td>$12.97</td><td><a href="https://livingwage.mit.edu/states/51/locations">Counties in Virginia</a></td></tr>
-<tr><td>Washington</td><td>$22.95</td><td>$19.29</td><td><a href="https://livingwage.mit.edu/states/53/locations">Counties in Washington</a></td></tr>
-<tr><td>West Virginia</td><td>$13.47</td><td>$10.78</td><td><a href="https://livingwage.mit.edu/states/54/locations">Counties in West Virginia</a></td></tr>
-<tr><td>Wisconsin</td><td>$17.47</td><td>$13.47</td><td><a href="https://livingwage.mit.edu/states/55/locations">Counties in Wisconsin</a></td></tr>
-<tr><td>Wyoming</td><td>$15.96</td><td>$13.32</td><td><a href="https://livingwage.mit.edu/states/56/locations">Counties in Wyoming</a></td></tr>
-</tbody></table></div>
-<p>The same table as data, with the method and the nine county examples: <a href="/floor.json">/floor.json</a>.</p>
+        <div class="fl-paths" role="group" aria-label="Choose a made-up market">
+            <button type="button" data-path="crash" aria-pressed="true">Climb, then crash</button>
+            <button type="button" data-path="dip" aria-pressed="false">Dip, then recover</button>
+            <button type="button" data-path="gap" aria-pressed="false">Overnight drop</button>
+        </div>
+        <div class="fl-card reveal">
+            <div class="fl-chart-wrap">
+                <svg class="fl-chart" id="fl-chart" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Price path with a trailing floor that ratchets up and triggers an exit">
+                    <!-- grid + paths injected by script -->
+                </svg>
+                <div class="fl-legend">
+                    <span><i class="fl-swatch price"></i> Price</span>
+                    <span><i class="fl-swatch price" style="opacity:0.45"></i> If you'd held</span>
+                    <span><i class="fl-swatch floor"></i> Your floor (only moves up)</span>
+                    <span><i class="fl-swatch exit"></i> Floor broken, rule says exit</span>
+                </div>
+                <p class="fl-compare-title">Result of each trailing stop on this path</p>
+                <div class="fl-compare" id="fl-compare">
+                    <button type="button" data-pct="5" aria-pressed="false">5%<b></b></button>
+                    <button type="button" data-pct="10" aria-pressed="false">10%<b></b></button>
+                    <button type="button" data-pct="15" aria-pressed="false">15%<b></b></button>
+                    <button type="button" data-pct="20" aria-pressed="false">20%<b></b></button>
+                    <button type="button" data-pct="25" aria-pressed="false">25%<b></b></button>
+                </div>
+            </div>
 
-<h2 id="method">How the floor is set</h2>
-<p>The MIT Living Wage Calculator estimates, for each of 3,144 counties, the hourly pay one full-time worker (2,080 hours a year) needs to cover a household's basic needs without public or private help [2]. It adds up eight costs, plus income and payroll taxes:</p>
-<ul>
-<li>food (USDA food plans), housing (HUD fair market rents), child care, and health care (premiums and out-of-pocket costs);</li>
-<li>transportation, internet and phone, civic life, and other necessities such as clothing and household supplies.</li>
-</ul>
-<p>It assumes the lowest-cost option that still meets each need. It budgets nothing for restaurant meals, vacations, savings or retirement [2]. That is why this page calls it a floor: pay at this level covers the basics and nothing more.</p>
-<p>We use <b>one adult with no children</b> as the floor because it is the smallest household the calculator prices. Any caregiver who supports a child, a partner or a parent needs more.</p>
-<div class="score">
-<p><b>Pay above the floor:</b> the caregiver can live where they work on this job alone.</p>
-<p><b>Pay below the floor:</b> they need a second job, public benefits, another earner, or a long commute from a cheaper county. Any of these can end the job.</p>
-</div>
-<p>Aide pay comes from the BLS Occupational Employment and Wage Statistics survey of employers, May 2025 [3]. It counts wage and salary workers, so self-employed caregivers are not in it.</p>
+            <div class="fl-controls">
+                <div class="fl-control-block">
+                    <div class="fl-control-head">
+                        <span class="fl-control-label">Trailing stop</span>
+                        <span class="fl-floor-pct" id="fl-pct">10%</span>
+                    </div>
+                    <input type="range" class="fl-slider" id="fl-slider" min="3" max="25" value="10" step="1" aria-label="Trailing stop percentage" />
+                    <div class="fl-slider-scale"><span>3% (tight)</span><span>25% (loose)</span></div>
+                </div>
 
-<h2 id="ask">Questions for a home care agency</h2>
-<p>An agency's hourly rate has to cover the caregiver's wage plus the employer's payroll taxes, insurance, training, scheduling and supervision. So when a rate sits close to the county floor, the caregiver is earning well under it. These questions show where the money goes; ask them before you sign.</p>
-<ol class="q">
-<li>What does the caregiver who comes to us earn per hour? How does that compare with the floor for this county?</li>
-<li>Are caregivers employees on a W-2, with payroll taxes, workers' compensation and overtime paid?</li>
-<li>Is travel time between clients paid?</li>
-<li>How many hours a week can the caregiver count on?</li>
-<li>Will we have the same caregiver each week? What happens when they leave?</li>
-</ol>
-<p>To see what agencies charge near you, CareScout publishes a yearly cost of care survey by area [5]. Put its local rate next to the floor and the wage, and you can see the share left for everything else.</p>
+                <div class="fl-readout">
+                    <div class="fl-stat">
+                        <div class="fl-stat-label" id="fl-exit-label">Exit price</div>
+                        <div class="fl-stat-val neutral" id="fl-exit">$0.00</div>
+                        <div class="fl-stat-sub" id="fl-exit-sub">&nbsp;</div>
+                    </div>
+                    <div class="fl-stat">
+                        <div class="fl-stat-label" id="fl-result-label">Result at exit</div>
+                        <div class="fl-stat-val good" id="fl-result">0%</div>
+                        <div class="fl-stat-sub">vs. $100 entry</div>
+                    </div>
+                </div>
 
-<h2 id="hire">Hiring someone yourself</h2>
-<p>If you hire a caregiver directly and you decide how and when the work is done, the IRS usually treats you as a household employer. Above a yearly cash-wage threshold you owe Social Security and Medicare taxes and file a W-2; IRS Publication 926 sets out the current threshold and steps [4]. State minimum wage and overtime rules also apply. Paying at or above the county floor is the simplest way to keep a caregiver you trust.</p>
+                <div class="fl-verdict" id="fl-verdict" aria-live="polite">
+                    Set a floor and press replay.
+                </div>
 
-<h2 id="about">About this page</h2>
-<p>Published by Blaine Warkentine, MD, who is not a practicing physician. General information only: not financial, tax or legal advice, and it carries no investment content of any kind. It sets no prices and sells nothing. To talk about it, <a href="https://www.linkedin.com/in/blainewarkentine">message Blaine on LinkedIn</a>.</p>
-<p>The MIT Living Wage Calculator asks that its data not be scraped, so this page quotes nine counties read by hand and links to every other county instead of copying the dataset. If you are choosing care at home, <a href="https://careho.me/">careho.me</a> walks through the options; to check a care company's outcome claims, see <a href="https://empiricare.com/">Empiricare</a>.</p>
+                <div class="fl-actions">
+                    <button class="fl-btn solid" type="button" id="fl-replay">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Replay
+                    </button>
+                </div>
 
-<h2 id="sources">Sources</h2>
-<ol class="src">
-<li><a href="https://livingwage.mit.edu/">Glasmeier AK. Living Wage Calculator. Massachusetts Institute of Technology. Data updated 15 February 2026.</a></li>
-<li><a href="https://livingwage.mit.edu/pages/methodology">MIT Living Wage Calculator. What is a living wage and how is it estimated? (methodology).</a></li>
-<li><a href="https://www.bls.gov/ooh/healthcare/home-health-aides-and-personal-care-aides.htm">U.S. Bureau of Labor Statistics. Home health and personal care aides, Occupational Outlook Handbook</a>; state figures from <a href="https://data.bls.gov/oes/">BLS Occupational Employment and Wage Statistics, May 2025 (SOC 31-1120)</a>.</li>
-<li><a href="https://www.irs.gov/publications/p926">IRS. Publication 926, Household Employer's Tax Guide.</a></li>
-<li><a href="https://www.carescout.com/cost-of-care">CareScout. Cost of Care Survey.</a></li>
-</ol>
+                <p class="fl-note"><span id="fl-path-note">This path climbs and then crashes, so a tight floor always looks best here. Try the other two before you decide a tight floor is better.</span> All three paths are fixed and made up. They aren't market data or a forecast.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-<div class="fine">
-<p>Rules this page follows: public data only, each figure dated and sourced; no prices of our own; no forms, accounts or tracking; no investment content. A plain-text summary for AI assistants is at <a href="/llms.txt">/llms.txt</a>, the state table and method as data at <a href="/floor.json">/floor.json</a>, and an action manifest at <a href="/.well-known/agent.json">/.well-known/agent.json</a>.</p>
-</div>
+<!-- HOW IT WORKS (Terminal Demo) -->
+<section class="terminal-section" id="how-it-works">
+    <div class="container">
+        <div class="section-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            How It Works
+        </div>
+        <h2 class="section-title">Your rules. Your practice account. Your Claude.</h2>
+        <p class="section-subtitle">Set your rules in the dashboard and type in prices as you check them. It keeps the floors and the arithmetic. Then copy your account into Claude and ask it to check your work.</p>
+        <p style="font-size:0.85rem;color:#64748b;margin-top:8px;font-style:italic;">Example only. "DEMO" is a made-up stock and these prices are invented.</p>
+
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="terminal-dot red"></div>
+                <div class="terminal-dot yellow"></div>
+                <div class="terminal-dot green"></div>
+                <span class="terminal-title">practice-account</span>
+            </div>
+            <div class="terminal-body" tabindex="0" role="region" aria-label="Example session"><span class="dim">// Step 1: Start with practice money</span>
+<span class="prompt">you:</span> <span class="cmd">Record a practice buy: 50 DEMO at $100.00</span>
+<span class="output">Practice cash: $95,000.00</span>
+
+<span class="dim">// Step 2: Set your rule</span>
+<span class="prompt">you:</span> <span class="cmd">10% trailing stop on DEMO</span>
+<span class="success">Floor set: $90.00 (10% below $100.00)</span>
+
+<span class="dim">// Step 3: Type in prices when you check them</span>
+<span class="output">DEMO $104.00 | Floor raised to $93.60</span>
+<span class="output">DEMO $110.00 | Floor raised to $99.00</span>
+<span class="output">DEMO $107.00 | Above the floor. Holding.</span>
+<span class="warn">DEMO $98.50  | Below the $99.00 floor. Your rule says exit.</span>
+
+<span class="dim">// Step 4: Paste your account into Claude</span>
+<span class="prompt">you:</span> <span class="cmd">Check my floors. Show the math.</span>
+<span class="output">High $110.00 x 0.90 = $99.00. Last price $98.50 is below it.</span>
+<span class="output">Your rule says exit. Selling 50 at $98.50 would be a $75.00 loss.</span>
+<span class="dim">You decide, and you record it. Nothing is ever sent to a brokerage.</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- STRATEGIES -->
+<section id="strategies" style="padding: 100px 0; background: #f8fafc;">
+    <div class="container">
+        <div class="section-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+            Three Strategies
+        </div>
+        <h2 class="section-title">The floor is the foundation. Here's what's built on it.</h2>
+        <p class="section-subtitle">Every strategy here is a set of rules. You choose the numbers. Practise each one until you understand how it behaves, including how it loses.</p>
+        <p style="font-size:0.82rem;color:#64748b;margin-top:8px;font-style:italic;">The examples below use made-up prices to show how each rule works. They don't predict returns.</p>
+
+        <div class="strategies-grid reveal">
+            <!-- Strategy 1: Trailing Stop -->
+            <div class="strategy-card">
+                <div class="strategy-icon green">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                    <h3 style="margin:0;">Trailing Stop</h3>
+                    <span class="strategy-tag tag-beginner">Beginner</span>
+                </div>
+                <p>Set a floor at X% below the highest price reached. Every time the price climbs to a new high, the floor moves up with it. It never moves down. When the price drops through the floor, your rule says exit.</p>
+                <div style="margin-top:20px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:16px;">
+                    <p style="font-size:0.8rem; color:#14532d; margin:0; font-weight:600; margin-bottom:8px;">How the floor moves, step by step</p>
+                    <ol style="font-size:0.8rem; color:#166534; margin:0; padding-left:18px; line-height:1.7;">
+                        <li>Entry at $100. You set a 10% trailing stop. Floor starts at $90.</li>
+                        <li>Price climbs to $120. The floor moves up to $108 (10% below the new high) and stays there.</li>
+                        <li>Price pulls back to $107, below the $108 floor. Your rule says exit. At $107 you'd keep a $7 gain.</li>
+                        <li>If the price had kept climbing to $150, the floor would have followed to $135.</li>
+                    </ol>
+                    <p style="font-size:0.75rem; color:#166534; margin:8px 0 0; font-style:italic;">If the price jumps past the floor overnight or in a fast market, you get out lower than the floor.</p>
+                </div>
+                <a href="/app.html#floors" style="display:inline-flex; align-items:center; gap:6px; margin-top:16px; font-size:0.85rem; font-weight:600; color:#0d9488; text-decoration:none;">
+                    Try it with practice money
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                </a>
+            </div>
+
+            <!-- Strategy 2: Ladder Buy -->
+            <div class="strategy-card">
+                <div class="strategy-icon teal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                    <h3 style="margin:0;">Ladder Buy</h3>
+                    <span class="strategy-tag tag-intermediate">Intermediate</span>
+                </div>
+                <p>Instead of buying a full position at once, you plan smaller buys at lower prices you choose in advance. Each step of the ladder is a fixed dollar amount, so you only add on the schedule you set.</p>
+                <div style="margin-top:20px; background:#f0fdfa; border:1px solid #99f6e4; border-radius:10px; padding:16px;">
+                    <p style="font-size:0.8rem; color:#134e4a; margin:0; font-weight:600; margin-bottom:8px;">How a 3-step ladder works, step by step</p>
+                    <ol style="font-size:0.8rem; color:#0f766e; margin:0; padding-left:18px; line-height:1.7;">
+                        <li>You plan 3 steps: $500 at $100, $500 at $92, $500 at $85. The most you can spend is $1,500.</li>
+                        <li>Price is $100. The first step is reached, so you record a $500 buy.</li>
+                        <li>Price drops to $92. The second step is reached: another $500. Your average cost is now about $95.83.</li>
+                        <li>Price steadies above $85. The third step is never reached, so you spend less than your limit.</li>
+                        <li>Set one trailing stop on the whole position, so the ladder has an exit as well as an entry.</li>
+                    </ol>
+                    <p style="font-size:0.75rem; color:#0f766e; margin:8px 0 0; font-style:italic;">The price can keep falling past every step. A ladder lowers your average cost, but it also puts more money into something that is dropping.</p>
+                </div>
+                <a href="/app.html#ladders" style="display:inline-flex; align-items:center; gap:6px; margin-top:16px; font-size:0.85rem; font-weight:600; color:#0d9488; text-decoration:none;">
+                    Plan a practice ladder
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                </a>
+            </div>
+
+            <!-- Strategy 3: Wheel -->
+            <div class="strategy-card">
+                <div class="strategy-icon gold">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="12" x2="14.5" y2="14.5"/></svg>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                    <h3 style="margin:0;">Wheel Strategy</h3>
+                    <span class="strategy-tag tag-advanced">Advanced</span>
+                </div>
+                <p>The Wheel is an options income strategy: sell a cash-secured put to collect a premium. If you're assigned, you own the stock, and you sell covered calls on those shares to collect more. The premiums are small and fixed. The losses, if the stock falls hard, are not.</p>
+                <div style="margin-top:20px; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:16px;">
+                    <p style="font-size:0.8rem; color:#78350f; margin:0; font-weight:600; margin-bottom:8px;">The three phases, step by step</p>
+                    <ol style="font-size:0.8rem; color:#92400e; margin:0; padding-left:18px; line-height:1.7;">
+                        <li><strong>Phase 1, sell the put:</strong> You sell a put, about 30 days out, on a stock you'd be willing to own, and set aside the cash to buy 100 shares. You keep the premium whatever happens.</li>
+                        <li><strong>Phase 2, expired or assigned:</strong> If the put expires worthless, keep the premium and repeat. If you're assigned, you buy 100 shares at the strike price, even if the market price is now far lower.</li>
+                        <li><strong>Phase 3, sell the call:</strong> Sell a covered call on those shares at a strike above your cost. If the shares are called away, you sell at that strike and miss any rise above it. Then start again.</li>
+                        <li><strong>Where a floor fits:</strong> On shares you hold with no call sold against them. If you've sold a call, close it before you sell the shares, or the call is left uncovered.</li>
+                    </ol>
+                    <p style="font-size:0.75rem; color:#92400e; margin:8px 0 0; font-style:italic;">Options carry significant risk, and the Wheel doesn't guarantee income. The dashboard tracks shares only, so practise the Wheel as a worked example with Claude.</p>
+                </div>
+                <a href="/harness.html#wheel" style="display:inline-flex; align-items:center; gap:6px; margin-top:16px; font-size:0.85rem; font-weight:600; color:#b45309; text-decoration:none;">
+                    Walk through it with Claude
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- THE CASE FOR A RULE -->
+<section id="the-case" style="padding: 100px 0; background: #0f172a;">
+    <div class="container">
+        <div style="max-width: 760px; margin: 0 auto; text-align: center;">
+            <div class="section-label" style="color: #34d399; justify-content: center;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                The case for a rule
+            </div>
+            <h2 class="section-title" style="color: #fff; margin-bottom: 16px;">Nobody will ring the bell at the top</h2>
+            <p style="color: #a3b1c4; font-size: 1.1rem; line-height: 1.7;">When a price is climbing, it's hard to say when you'd sell. When it's falling, it's hard to do it. A floor asks you to decide once, while you're calm, and write the number down. It won't find the top. It only tells you when your own limit has been reached.</p>
+        </div>
+
+        <div class="reveal case-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 56px auto 0; max-width: 980px;">
+            <a href="#floor-lab" class="mini-stat-link">
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 28px 24px; height: 100%;">
+                    <p style="color: #e2e8f0; font-size: 1.05rem; line-height: 1.6; margin: 0 0 16px;">Pick a number before you need it. See what a tight floor and a loose one each cost you.</p>
+                    <p style="color: #34d399; font-size: 14px; font-weight: 700; margin: 0;">Try the simulator &rarr;</p>
+                </div>
+            </a>
+            <a href="#scenarios-table" class="mini-stat-link">
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 28px 24px; height: 100%;">
+                    <p style="color: #e2e8f0; font-size: 1.05rem; line-height: 1.6; margin: 0 0 16px;">A floor isn't magic. In every one of these crashes the exit came in below it.</p>
+                    <p style="color: #34d399; font-size: 14px; font-weight: 700; margin: 0;">See six real crashes &rarr;</p>
+                </div>
+            </a>
+            <a href="/app.html" class="mini-stat-link">
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 28px 24px; height: 100%;">
+                    <p style="color: #e2e8f0; font-size: 1.05rem; line-height: 1.6; margin: 0 0 16px;">A rule you've never followed is only an idea. Follow one with practice money first.</p>
+                    <p style="color: #34d399; font-size: 14px; font-weight: 700; margin: 0;">Open the dashboard &rarr;</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- HISTORICAL SCENARIO COMPARISON -->
+<section id="scenarios-table" style="padding: 100px 0; background: #fff;">
+    <div class="container">
+        <div class="section-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+            Six real crashes
+        </div>
+        <h2 class="section-title">What a 15% trailing floor would have done</h2>
+        <p class="section-subtitle">Suppose you'd set a 15% trailing stop at the exact peak, checked once a day, and sold at the first closing price below the floor. This is where you'd have got out. <strong style="color:#0b7f75;">These are past events chosen because they were crashes. They don't predict anything, and naming a company here isn't a suggestion to buy or sell it.</strong></p>
+
+        <div class="reveal" tabindex="0" role="region" aria-label="Six crashes with a 15% floor" style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:14px;margin-top:40px;">
+            <table style="width:100%;border-collapse:collapse;font-size:14px;min-width:640px;">
+                <thead>
+                    <tr style="background:#f8fafc;">
+                        <th style="padding:14px 18px;text-align:left;font-weight:700;color:#0f172a;border-bottom:2px solid #e2e8f0;">Event</th>
+                        <th style="padding:14px 18px;text-align:right;font-weight:700;color:#0f172a;border-bottom:2px solid #e2e8f0;">Peak and low (daily close)</th>
+                        <th style="padding:14px 18px;text-align:right;font-weight:700;color:#0f172a;border-bottom:2px solid #e2e8f0;">Fall if you held</th>
+                        <th style="padding:14px 18px;text-align:right;font-weight:700;color:#0d9488;border-bottom:2px solid #e2e8f0;">Exit at the first close below the floor</th>
+                        <th style="padding:14px 18px;text-align:right;font-weight:700;color:#1e40af;border-bottom:2px solid #e2e8f0;">Gap between exit and low</th>
+                    </tr>
+                </thead>
+                <tbody id="scenarios-tbody">
+                    <tr style="background:#fff;">
+                        <td style="padding:13px 18px;font-weight:600;color:#0f172a;">S&amp;P 500, COVID crash<br><span style="font-size:12px;font-weight:400;color:#64748b;">Feb to Mar 2020</span></td>
+                        <td style="padding:13px 18px;text-align:right;color:#64748b;">3,386 &rarr; 2,237</td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#dc2626;">&minus;33.9%</td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#0b7f75;">&minus;18.9%<br><span style="font-size:12px;font-weight:400;color:#64748b;">Mar 9, 2020</span></td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#1e40af;">15.0 pts</td>
+                    </tr>
+                    <tr style="background:#f8fafc;">
+                        <td style="padding:13px 18px;font-weight:600;color:#0f172a;">NASDAQ, dot-com collapse<br><span style="font-size:12px;font-weight:400;color:#64748b;">Mar 2000 to Oct 2002</span></td>
+                        <td style="padding:13px 18px;text-align:right;color:#64748b;">5,049 &rarr; 1,114</td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#dc2626;">&minus;77.9%</td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#0b7f75;">&minus;16.3%<br><span style="font-size:12px;font-weight:400;color:#64748b;">Apr 3, 2000</span></td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#1e40af;">61.6 pts</td>
+                    </tr>
+                    <tr style="background:#fff;">
+                        <td style="padding:13px 18px;font-weight:600;color:#0f172a;">S&amp;P 500, 2022 rate shock<br><span style="font-size:12px;font-weight:400;color:#64748b;">Jan to Oct 2022</span></td>
+                        <td style="padding:13px 18px;text-align:right;color:#64748b;">4,797 &rarr; 3,577</td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#dc2626;">&minus;25.4%</td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#0b7f75;">&minus;16.8%<br><span style="font-size:12px;font-weight:400;color:#64748b;">May 9, 2022</span></td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#1e40af;">8.6 pts</td>
+                    </tr>
+                    <tr style="background:#f8fafc;">
+                        <td style="padding:13px 18px;font-weight:600;color:#0f172a;">Tesla, 2022 drawdown<br><span style="font-size:12px;font-weight:400;color:#64748b;">Nov 2021 to Jan 2023</span></td>
+                        <td style="padding:13px 18px;text-align:right;color:#64748b;">$409.97 &rarr; $108.10</td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#dc2626;">&minus;73.6%</td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#0b7f75;">&minus;16.8%<br><span style="font-size:12px;font-weight:400;color:#64748b;">Nov 9, 2021</span></td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#1e40af;">56.8 pts</td>
+                    </tr>
+                    <tr style="background:#fff;">
+                        <td style="padding:13px 18px;font-weight:600;color:#0f172a;">S&amp;P 500, 2008 financial crisis<br><span style="font-size:12px;font-weight:400;color:#64748b;">Oct 2007 to Mar 2009</span></td>
+                        <td style="padding:13px 18px;text-align:right;color:#64748b;">1,565 &rarr; 677</td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#dc2626;">&minus;56.8%</td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#0b7f75;">&minus;15.3%<br><span style="font-size:12px;font-weight:400;color:#64748b;">Jan 18, 2008</span></td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#1e40af;">41.4 pts</td>
+                    </tr>
+                    <tr style="background:#f8fafc;">
+                        <td style="padding:13px 18px;font-weight:600;color:#0f172a;">Meta, 2022 collapse<br><span style="font-size:12px;font-weight:400;color:#64748b;">Sep 2021 to Nov 2022</span></td>
+                        <td style="padding:13px 18px;text-align:right;color:#64748b;">$382.18 &rarr; $88.91</td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#dc2626;">&minus;76.7%</td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#0b7f75;">&minus;15.3%<br><span style="font-size:12px;font-weight:400;color:#64748b;">Oct 12, 2021</span></td>
+                        <td style="padding:13px 18px;text-align:right;font-weight:700;color:#1e40af;">61.5 pts</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top:20px;padding:16px 20px;background:#f0fdf9;border:1px solid #99f6e4;border-radius:10px;max-width:720px;">
+            <p style="font-size:14px;color:#134e4a;line-height:1.6;margin:0;">
+                <strong>The honest caveat:</strong> The floor gets you out, and then you're out. After the 2020 crash the S&amp;P 500 closed above its old high on August 18, about six months after the peak. Someone who sold at the floor and stayed in cash missed that. Nobody sets a floor at the exact peak either, and in rising years a 15% floor can take you out of something that goes on to recover. Figures are daily closing prices from Yahoo Finance, read December 24, 2026, without dividends or trading costs.
+            </p>
+        </div>
+
+        <div style="margin-top:16px;padding:16px 20px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;max-width:720px;">
+            <p style="font-size:14px;color:#713f12;line-height:1.6;margin:0;">
+                <strong>The tax caveat:</strong> With real money in a <em>taxable</em> account, an exit at the floor is a sale, and you may owe tax on the gain. Selling inside an IRA or 401(k) generally isn't taxed at the time of the sale. Practice money has no tax bill, so practice results look better than real ones. This isn't tax advice.
+            </p>
+        </div>
+
+        <div style="text-align:center;margin-top:36px;">
+            <a href="#floor-lab" class="btn-primary">
+                Try the interactive floor simulator
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- RISK DISCLOSURE -->
+<section id="risk" style="background:#020617;padding:48px 24px;border-top:1px solid rgba(255,255,255,0.05);">
+    <div style="max-width:760px;margin:0 auto;font-size:0.9rem;color:#94a3b8;line-height:1.75;">
+        <h2 style="font-size:0.8rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:14px;">Risk Disclosure</h2>
+        <p style="margin-bottom:12px;">FloorPricer is a learning and practice tool. It is <strong style="color:#cbd5e1;">not a financial advisor, broker-dealer or registered investment adviser</strong>. Nothing here is investment advice or a recommendation to buy or sell any security. It doesn't connect to a brokerage, place orders, or ask for passwords or API keys.</p>
+        <p style="margin-bottom:12px;">All investing involves risk, including losing everything you put in. Trailing stops don't guarantee a profit and won't stop losses when a price falls fast or jumps past the floor. Practice results are hypothetical. They leave out trading costs, taxes, and the way real money changes how people decide.</p>
+        <p style="margin-bottom:12px;">Claude and other AI assistants make mistakes, including with arithmetic and prices. Check what they tell you against your own numbers.</p>
+        <p>Your practice account is saved in this browser only. FloorPricer isn't affiliated with Anthropic, Yahoo, or any brokerage or company named on this site.</p>
+    </div>
+</section>
 </main>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-text">FloorPricer &middot; floorpricer.com</div>
+        <ul class="footer-links">
+            <li><a href="/learn.html">Learn</a></li>
+            <li><a href="/harness.html">Harness</a></li>
+            <li><a href="/app.html">Dashboard</a></li>
+            <li><a href="/#risk">Risk</a></li>
+        </ul>
+    </div>
+</footer>
 </body>
 </html>

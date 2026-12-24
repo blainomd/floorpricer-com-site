@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Learn the Strategy | FloorPricer</title>
+<meta name="description" content="Trailing stops, ladder buys and the Wheel, explained plainly, with a floor simulator and a practice-money dashboard you can use yourself.">
+<link rel="canonical" href="https://floorpricer.com/learn.html">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<meta property="og:title" content="Learn the Strategy | FloorPricer">
+<meta property="og:description" content="Trailing stops, ladder buys and the Wheel, explained plainly and run with practice money. No stock picks, no orders, no keys.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://floorpricer.com/learn.html">
+<meta property="og:image" content="https://floorpricer.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230d9488'/><path d='M20 65 L40 35 L55 50 L80 25' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='80' cy='25' r='6' fill='%2334d399'/></svg>">
+<link rel="stylesheet" href="/site.css">
+<style>
+/* ===== HERO ===== */
+.learn-hero {
+    padding: 88px 24px 80px;
+    background: linear-gradient(135deg, #020617 0%, #0f172a 30%, #0c4a45 70%, #065f46 100%);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.learn-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(13,148,136,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.learn-hero-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(16,185,129,0.12);
+    border: 1px solid rgba(16,185,129,0.25);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--green-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+}
+
+.learn-hero h1 {
+    font-size: 3rem;
+    color: var(--white);
+    margin-bottom: 16px;
+}
+
+.learn-hero p {
+    font-size: 1.125rem;
+    color: var(--gray-400);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.learn-hero p.subtitle {
+    color: var(--gray-300);
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+}
+
+/* ===== REGISTRATION SECTION ===== */
+.reg-section {
+    padding: 80px 24px;
+    background: var(--gray-50);
+}
+
+.reg-grid {
+    max-width: 1152px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.start-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+
+.start-card h2 {
+    font-size: 1.5rem;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+}
+
+.start-card .desc {
+    font-size: 0.875rem;
+    color: var(--gray-500);
+    margin-bottom: 32px;
+}
+
+.start-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--green-btn);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    margin-top: 8px;
+}
+
+.start-btn:hover {
+    background: var(--green-accent);
+    transform: translateY(-1px);
+}
+
+/* Embed placeholder */
+.embed-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+
+.embed-placeholder {
+    aspect-ratio: 16/9;
+    background: var(--gray-900);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.embed-placeholder-inner {
+    text-align: center;
+    padding: 32px;
+}
+
+.embed-placeholder .play-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(13,148,136,0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.embed-placeholder p {
+    color: var(--gray-400);
+    font-size: 0.875rem;
+}
+
+.embed-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--gray-100);
+}
+
+.embed-footer p {
+    color: var(--gray-500);
+    font-size: 0.8125rem;
+}
+
+/* ===== UPCOMING ===== */
+.upcoming {
+    padding: 80px 24px;
+    background: var(--white);
+}
+
+.upcoming-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.upcoming-header h2 {
+    font-size: 2rem;
+    color: var(--gray-900);
+    margin-bottom: 12px;
+}
+
+.upcoming-header p {
+    color: var(--gray-500);
+    font-size: 1.125rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.lesson { max-width: 760px; margin: 0 auto 56px; scroll-margin-top: 88px; }
+.lesson:last-child { margin-bottom: 0; }
+.lesson-num { color: var(--green-btn); font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+.lesson h3 { font-size: 1.5rem; color: var(--gray-900); margin-bottom: 12px; }
+.lesson p, .lesson li { color: var(--gray-600); font-size: 1rem; line-height: 1.7; }
+.lesson p { margin-bottom: 14px; }
+.lesson ul { margin: 0 0 14px 20px; }
+.lesson a { color: var(--green-btn); font-weight: 600; }
+.lesson table { width: 100%; border-collapse: collapse; margin: 4px 0 18px; font-size: 0.95rem; }
+.lesson th, .lesson td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--gray-100); color: var(--gray-600); }
+.lesson th { color: var(--gray-900); }
+.quiz { background: var(--gray-50); border: 1px solid var(--gray-100); border-radius: 14px; padding: 22px; margin: 20px 0; }
+.quiz .ask { color: var(--gray-900); font-weight: 600; }
+.quiz-picks { display: flex; flex-wrap: wrap; gap: 10px; }
+.quiz button { font: 600 0.95rem 'Inter', sans-serif; padding: 10px 18px; min-height: 44px; background: var(--white); color: var(--gray-900); border: 1px solid #94a3b8; border-radius: 10px; cursor: pointer; text-align: left; }
+.quiz button:hover { border-color: var(--green-btn); }
+.quiz button.right { background: #ecfdf5; border-color: var(--green-btn); }
+.quiz button.wrong { background: #fef2f2; border-color: #b91c1c; }
+.quiz .quiz-why { margin: 14px 0 0; min-height: 1.7em; }
+
+/* ===== CTA ===== */
+.learn-cta {
+    padding: 80px 24px;
+    background: var(--green-btn);
+    text-align: center;
+}
+
+.learn-cta h2 {
+    font-size: 2rem;
+    color: var(--white);
+    margin-bottom: 12px;
+}
+
+.learn-cta p {
+    color: rgba(255,255,255,0.92);
+    font-size: 1.125rem;
+    max-width: 600px;
+    margin: 0 auto 32px;
+}
+
+.learn-cta-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--white);
+    color: var(--green-btn);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.learn-cta-btn:hover {
+    background: var(--gray-50);
+    transform: translateY(-1px);
+}
+.start-steps { margin: 0 0 20px 20px; color: var(--gray-600); font-size: 0.95rem; }
+.start-steps li { margin-bottom: 10px; }
+.start-steps a { color: var(--green-btn); font-weight: 600; }
+.start-btn { display: block; text-align: center; text-decoration: none; }
+@media (max-width: 768px) {
+    .learn-hero { padding: 64px 24px 56px; }
+    .learn-hero h1 { font-size: 2rem; }
+    .reg-section, .upcoming, .learn-cta { padding: 56px 20px; }
+    .reg-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .start-card { padding: 28px 24px; }
+    .lesson th, .lesson td { padding: 8px 6px; font-size: 0.88rem; }
+}
+</style>
+<script src="/site.js"></script>
+<script src="/learn.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav id="nav" aria-label="Main">
+    <div class="nav-inner">
+        <a href="/" class="nav-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect width="24" height="24" rx="6" fill="#0d9488"/>
+                <path d="M5 16 L10 8 L14 12 L19 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="19" cy="6" r="2" fill="#34d399"/>
+            </svg>
+            FloorPricer
+        </a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="/#how-it-works">How It Works</a></li>
+            <li><a href="/#strategies">Strategies</a></li>
+            <li><a href="/learn.html" aria-current="page">Learn</a></li>
+            <li><a href="/harness.html">Harness</a></li>
+            <li><a href="/app.html" class="nav-cta">Open Dashboard</a></li>
+        </ul>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+    </div>
+</nav>
+
+<main id="main">
+<section class="learn-hero">
+    <div class="learn-hero-inner">
+        <div class="badge">Learn the Strategy</div>
+        <h1>Your Floor Only Moves Up</h1>
+        <p class="subtitle">Understand the strategy before you risk a dollar</p>
+        <p>Trailing stops, ladder buys and the Wheel, explained plainly, with a simulator and a practice account you can run yourself.</p>
+    </div>
+</section>
+
+<section class="reg-section">
+    <div class="reg-grid">
+        <div class="start-card">
+            <h2>Start With Practice Money</h2>
+            <p class="desc" style="margin-bottom:20px;">No account to open and nothing to buy. It takes a few minutes.</p>
+            <ol class="start-steps">
+                <li>Open the dashboard. You start with $100,000 in practice money.</li>
+                <li>Record a practice buy at a price you look up yourself.</li>
+                <li>Set a floor, then type in a new price each time you check.</li>
+                <li>Copy your account into Claude with the <a href="/harness.html">house rules</a> and ask it to check your math.</li>
+            </ol>
+            <a href="/app.html" class="start-btn">Open the Dashboard</a>
+        </div>
+
+        <a href="/#floor-lab" class="embed-card" style="text-decoration:none;color:inherit;display:block;">
+            <div class="embed-placeholder">
+                <div class="embed-placeholder-inner">
+                    <div class="play-circle">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="#14b8a6" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <p>Run the floor simulator yourself, right now.</p>
+                </div>
+            </div>
+            <div class="embed-footer">
+                <p>Drag the floor and see where it takes you out &rarr;</p>
+            </div>
+        </a>
+    </div>
+</section>
+
+<section class="upcoming">
+    <div class="upcoming-header">
+        <h2>The Three Lessons</h2>
+        <p>About ten minutes in all. Each ends with a question, so you know it stuck.</p>
+    </div>
+<div class="lessons">
+    <article class="lesson" id="lesson-1">
+        <p class="lesson-num">Lesson 1</p>
+        <h3>Trailing Stops: Decide Your Exit Before You Need It</h3>
+        <p>A trailing stop is one number you choose in advance: how far the price may fall from its high before you get out. That gives you a floor. New highs lift it. Nothing lowers it.</p>
+        <p><b>Floor = highest price &times; (1 &minus; trail %).</b> Here is a 10% trail on a made-up stock you bought at $100:</p>
+        <table><thead><tr><th>Price</th><th>High so far</th><th>Floor</th><th>Your rule says</th></tr></thead><tbody>
+            <tr><td>$100</td><td>$100</td><td>$90</td><td>Hold</td></tr>
+            <tr><td>$120</td><td>$120</td><td>$108</td><td>Hold</td></tr>
+            <tr><td>$112</td><td>$120</td><td>$108</td><td>Hold</td></tr>
+            <tr><td>$107</td><td>$120</td><td>$108</td><td>Exit</td></tr>
+        </tbody></table>
+        <p><b>How it can lose you money.</b> A tight floor sells you out of ordinary dips, and you miss the recovery. A loose one gives back more before it acts. And if the price drops overnight, you get out where the market opens, not at your floor.</p>
+        <div class="quiz">
+            <p class="ask">You set a 10% trail. The highest price so far is $150, and it is now $140. Where is your floor?</p>
+            <div class="quiz-picks"><button type="button" aria-pressed="false">$126</button><button type="button" aria-pressed="false" data-right>$135</button><button type="button" aria-pressed="false">$140</button></div>
+            <p class="quiz-why" role="status" data-why="$150 &times; 0.90 = $135. At $140 the price is still above it, so your rule says hold." data-hint="Work from the highest price, not the price now: $150 &times; 0.90."></p>
+        </div>
+        <p>Next: <a href="/#floor-lab">try it in the simulator</a>, including the overnight drop.</p>
+    </article>
+
+    <article class="lesson" id="lesson-2">
+        <p class="lesson-num">Lesson 2</p>
+        <h3>Ladder Buys and the Wheel Strategy</h3>
+        <p><b>A ladder</b> splits one buy into smaller ones at lower prices you choose first. Say you plan $500 at $100, $500 at $92 and $500 at $85. If the price reaches $92 and turns around, you've spent $1,000 and your average cost is about $95.83, not $100.</p>
+        <p><b>How it can lose you money.</b> A lower average cost feels like progress, but you've put more money into something that is falling. If it keeps going, you own more of it. So set the most you'll spend, and the floor that gets you out, before the first buy.</p>
+        <p><b>The Wheel</b> uses options. You're paid a small premium to promise to buy 100 shares at a set price. If you end up with the shares, you're paid again to promise to sell them at a higher one.</p>
+        <p><b>How it can lose you money.</b> The premium is small and fixed. Say you collect $1 a share for promising to buy at $50, and the stock falls to $30. You still pay $50. You're down $19 a share, or $1,900 on 100 shares.</p>
+        <div class="quiz">
+            <p class="ask">Your three ladder steps are all bought and the price is still falling. What did the ladder do for you?</p>
+            <div class="quiz-picks"><button type="button" aria-pressed="false">It capped my loss</button><button type="button" aria-pressed="false" data-right>It lowered my average cost, and I now have more money at risk</button><button type="button" aria-pressed="false">It told me when to get out</button></div>
+            <p class="quiz-why" role="status" data-why="Only a floor gives you an exit. A ladder is a plan for buying." data-hint="A ladder only plans the buying. Think about how much you now own, and what would get you out."></p>
+        </div>
+        <p>Next: <a href="/#strategies">see all three strategies step by step</a>, or <a href="/harness.html#wheel">walk through the Wheel with Claude</a>.</p>
+    </article>
+
+    <article class="lesson" id="lesson-3">
+        <p class="lesson-num">Lesson 3</p>
+        <h3>Wall Street Tools, Main Street Values</h3>
+        <p>The arithmetic is the easy part. The hard part is following it on the day. When your floor breaks, there will always be a reason to wait: it might bounce, the news looks fine, you'd rather not take the loss.</p>
+        <p>That's what practice is for. Three habits make it count:</p>
+        <ul>
+            <li><b>Write down why.</b> Add one line to each practice trade. It's hard to remember honestly a month later.</li>
+            <li><b>Don't move a broken floor.</b> Resetting it lower isn't a new plan. It's breaking the old one.</li>
+            <li><b>Score the rule, not the profit.</b> One good result can come from a broken rule, and one bad result from a rule well kept. The dashboard counts how often you followed your floors.</li>
+        </ul>
+        <p>Practice still can't teach you everything. Losing practice money doesn't hurt, and real trades carry taxes and costs that the dashboard leaves out.</p>
+        <div class="quiz">
+            <p class="ask">Your floor was $99 and the price is $98.50. You feel sure it will bounce. What does your rule say?</p>
+            <div class="quiz-picks"><button type="button" aria-pressed="false">Wait one more day</button><button type="button" aria-pressed="false">Set a new floor at $95</button><button type="button" aria-pressed="false" data-right>Exit</button></div>
+            <p class="quiz-why" role="status" data-why="The price is below the floor, so the rule says exit. The choice is still yours." data-hint="Look only at the two numbers: $98.50 is below $99."></p>
+        </div>
+        <p>Next: <a href="/#scenarios-table">see what a floor did in six real crashes</a>, then <a href="/app.html">start your practice account</a>.</p>
+    </article>
+</div>
+</section>
+
+<section class="learn-cta">
+    <h2>Ready to Set Your First Floor?</h2>
+    <p>Try the simulator first. Then follow one rule for a few weeks with practice money and see how it feels.</p>
+    <a href="/app.html" class="learn-cta-btn">Open the Dashboard</a>
+</section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-text">FloorPricer &middot; floorpricer.com</div>
+        <ul class="footer-links">
+            <li><a href="/learn.html">Learn</a></li>
+            <li><a href="/harness.html">Harness</a></li>
+            <li><a href="/app.html">Dashboard</a></li>
+            <li><a href="/#risk">Risk</a></li>
+        </ul>
+    </div>
+</footer>
+</body>
+</html>

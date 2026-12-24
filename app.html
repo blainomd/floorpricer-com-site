@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Practice Dashboard | FloorPricer</title>
+<meta name="description" content="A $100,000 practice-money account in your browser. Record practice trades, set floors that only move up, plan ladders and copy it all into Claude. No keys and no orders.">
+<link rel="canonical" href="https://floorpricer.com/app.html">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<meta property="og:title" content="Practice Dashboard | FloorPricer">
+<meta property="og:description" content="Trailing stops, ladder buys and the Wheel, explained plainly and run with practice money. No stock picks, no orders, no keys.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://floorpricer.com/app.html">
+<meta property="og:image" content="https://floorpricer.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230d9488'/><path d='M20 65 L40 35 L55 50 L80 25' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='80' cy='25' r='6' fill='%2334d399'/></svg>">
+<link rel="stylesheet" href="/site.css">
+<style>
+/* ── SETUP SCREEN ── */
+#setup-screen { display: flex; background: var(--bg); align-items: center; justify-content: center; min-height: calc(100vh - 56px); padding: 40px 20px; }
+.setup-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 40px; max-width: 480px; width: 100%; }
+.setup-card h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.6rem; font-weight: 800; color: white; margin-bottom: 8px; }
+.setup-card p { color: var(--dim); font-size: 14px; margin-bottom: 28px; line-height: 1.6; }
+.btn-connect { width: 100%; padding: 12px; background: var(--green-btn); color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 8px; transition: background 0.2s; }
+.btn-connect:hover { background: var(--green); }
+.setup-link { font-size: 13px; color: var(--muted); margin-top: 16px; text-align: center; }
+.setup-link a { color: var(--green-lt); }
+.setup-notice { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #fbbf24; margin-bottom: 20px; line-height: 1.5; }
+
+/* ── DASHBOARD ── */
+#dashboard { max-width: 1200px; margin: 0 auto; padding: 24px 20px 64px; color: var(--text); }
+[hidden] { display: none !important; }
+
+/* stat bar */
+.stat-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+@media(max-width:700px){ .stat-bar { grid-template-columns: repeat(2,1fr); } }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.stat-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.stat-value { font-family: 'JetBrains Mono', monospace; font-size: 1.3rem; font-weight: 600; color: white; }
+.stat-value.green { color: var(--green-bright); }
+.stat-value.red   { color: #f87171; }
+.stat-value.gold  { color: var(--gold); }
+
+/* main grid */
+.main-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; }
+@media(max-width:900px){ .main-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* panel */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.panel-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.panel-title { font-weight: 700; color: white; font-size: 14px; }
+.panel-body { padding: 16px 18px; }
+
+/* positions table */
+.pos-table { width: 100%; border-collapse: collapse; }
+.pos-table th { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+.pos-table td { padding: 10px 10px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.03); vertical-align: middle; }
+.pos-table tr:last-child td { border-bottom: none; }
+.pos-table tr:hover td { background: rgba(255,255,255,0.02); }
+.ticker-badge { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: white; font-size: 13px; }
+.pnl-pos { color: var(--green-bright); font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+.pnl-neg { color: #f87171; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+.empty-state { padding: 32px; text-align: center; color: var(--muted); font-size: 13px; }
+
+/* trade form */
+.trade-tabs { display: flex; gap: 0; margin-bottom: 16px; background: var(--bg); border-radius: 8px; padding: 3px; }
+.trade-tab { flex: 1; padding: 7px; text-align: center; font-size: 13px; font-weight: 600; border-radius: 6px; cursor: pointer; border: none; background: transparent; color: var(--muted); transition: all 0.15s; }
+.trade-tab.active-buy  { background: rgba(52,211,153,0.15); color: var(--green-bright); }
+.trade-tab.active-sell { background: rgba(239,68,68,0.12);   color: var(--red-lt); }
+.form-row { margin-bottom: 12px; }
+.form-row label { font-size: 11px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+.form-row input, .form-row select { width: 100%; background: var(--bg); border: 1px solid var(--border2); border-radius: 7px; padding: 9px 12px; color: white; font-size: 16px; font-family: 'Inter', sans-serif; }
+.form-row input:focus, .form-row select:focus { border-color: var(--green); }
+.form-row select option { background: var(--surface2); }
+.btn-buy  { width:100%; padding:11px; background: var(--green-btn); color:white; border:none; border-radius:9px; font-weight:700; font-size:14px; cursor:pointer; transition: background 0.15s; }
+.btn-buy:hover  { background: var(--green); }
+.btn-sell { width:100%; padding:11px; background: #c42b2b; color:white; border:none; border-radius:9px; font-weight:700; font-size:14px; cursor:pointer; transition: background 0.15s; }
+.btn-sell:hover { background: #a92323; }
+
+/* floor section */
+.floor-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; gap: 8px; }
+.floor-row:last-child { border-bottom: none; }
+.floor-ticker { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: white; width: 56px; }
+.floor-pct { font-size: 12px; color: var(--muted); }
+.floor-price { font-family: 'JetBrains Mono', monospace; color: var(--gold); font-size: 12px; }
+.floor-btn { font-size: 13px; font-weight: 600; padding: 8px 12px; min-height: 36px; border-radius: 6px; border: none; cursor: pointer; background: rgba(13,148,136,0.15); color: var(--green-lt); transition: background 0.15s; white-space: nowrap; }
+.floor-btn:hover { background: rgba(13,148,136,0.3); }
+.floor-form { background: var(--bg); border-radius: 8px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); }
+
+/* toast */
+#toast { position: fixed; bottom: 24px; right: 24px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 10px; padding: 12px 18px; font-size: 13px; font-weight: 500; color: white; opacity: 0; transform: translateY(8px); transition: all 0.3s; pointer-events: none; visibility: hidden; z-index: 999; max-width: 320px; }
+#toast.show { visibility: visible; opacity: 1; transform: translateY(0); }
+#toast.success { border-color: rgba(52,211,153,0.4); }
+#toast.error   { border-color: rgba(239,68,68,0.4); }
+
+/* orders */
+.order-row { display:flex; align-items:center; gap:10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+.order-row:last-child { border-bottom: none; }
+.order-side-buy  { background: rgba(52,211,153,0.15); color: var(--green-bright); padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: 11px; font-family: 'JetBrains Mono', monospace; }
+.order-side-sell { background: rgba(239,68,68,0.12);   color: var(--red-lt);       padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: 11px; font-family: 'JetBrains Mono', monospace; }
+
+.refresh-btn { font-size: 11px; color: var(--muted); background: none; border: none; cursor: pointer; transition: color 0.15s; }
+.refresh-btn:hover { color: var(--green-lt); }
+.loading { color: var(--muted); font-size: 13px; padding: 16px; text-align: center; }
+.error-msg { color: #fca5a5; font-size: 13px; margin-top: 10px; }
+.btn-sm { font-size: 13px; font-weight: 600; padding: 8px 14px; min-height: 40px; border-radius: 7px; border: none; cursor: pointer; font-family: inherit; }
+.btn-green { background: var(--green-btn); color: white; }
+.btn-green:hover { background: var(--green); }
+.btn-outline { background: transparent; color: var(--dim); border: 1px solid var(--border2); }
+.btn-outline:hover { color: white; border-color: var(--dim); }
+.market-pill { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+.market-open { background: rgba(52,211,153,0.15); color: #34d399; border: 1px solid rgba(52,211,153,0.3); }
+.market-closed { background: rgba(100,116,139,0.15); color: var(--dim); border: 1px solid rgba(148,163,184,0.3); }
+.dash-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 8px; }
+.dash-head h1 { font-size: 1.5rem; color: white; }
+.dash-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.dash-note { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+.dash-note a { color: var(--green-lt); }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.panel { scroll-margin-top: 80px; }
+.table-wrap { overflow-x: auto; }
+.pos-table { min-width: 560px; }
+.pos-table .floor-btn + .floor-btn { margin-left: 4px; }
+.sub { font-size: 12px; color: var(--muted); }
+.panel-help { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.item { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.item:last-child { border-bottom: none; padding-bottom: 0; }
+.item .floor-row { padding: 0 0 4px; border: none; flex-wrap: wrap; }
+.item .floor-row .floor-btn { margin-left: auto; }
+.item.broken { border-left: 3px solid var(--gold); padding-left: 12px; }
+.alert { color: #fbbf24; font-weight: 600; margin: 4px 0 8px; }
+.item details { margin-top: 6px; color: var(--dim); }
+.item summary { cursor: pointer; padding: 4px 0; }
+.item details li { list-style: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+.floor-ticker { width: auto; }
+.order-row { flex-wrap: wrap; font-size: 13px; }
+.order-side-buy, .order-side-sell { font-size: 12px; }
+.refresh-btn { font-size: 13px; min-height: 36px; padding: 0 4px; }
+.refresh-btn:disabled { opacity: 0.45; cursor: default; }
+.stat-label, .form-row label, .pos-table th { font-size: 12px; }
+@media (max-width: 700px) { .dash-actions { margin-left: 0; } .stat-card { padding: 12px 14px; } .stat-value { font-size: 1.1rem; } #toast { left: 16px; right: 16px; bottom: 16px; max-width: none; } }
+@media (max-width: 700px) {
+    .pos-table { min-width: 0; }
+    .pos-table thead { position: absolute; left: -9999px; }
+    .pos-table tr { display: grid; grid-template-columns: 1fr 1fr; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    .pos-table td { border: none; padding: 6px 10px; }
+    .pos-table td[data-label]::before { content: attr(data-label); display: block; font-family: 'Inter', sans-serif; font-size: 12px; color: var(--muted); }
+}
+#today { margin-bottom: 16px; border-color: rgba(52,211,153,0.35); }
+.do-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.do-row:last-child { border-bottom: none; padding-bottom: 0; }
+.do-row:first-child { padding-top: 0; }
+.do-row b { color: white; }
+.do-row.now { border-left: 3px solid var(--gold); padding-left: 12px; }
+.do-row .floor-btn, .price-row input { flex-shrink: 0; }
+.price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.price-row label { font-size: 13px; color: white; font-weight: 600; font-family: 'JetBrains Mono', monospace; overflow-wrap: anywhere; }
+.price-row label .sub { display: block; font-family: 'Inter', sans-serif; font-weight: 400; }
+.price-row input { width: 128px; background: var(--bg); border: 1px solid var(--border2); border-radius: 7px; padding: 9px 12px; color: white; font-size: 16px; font-family: 'Inter', sans-serif; }
+.score { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+.score div { font-size: 12px; color: var(--muted); }
+.score b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; color: white; }
+.score b.green { color: var(--green-bright); } .score b.red { color: #f87171; }
+#value-chart { width: 100%; height: auto; display: block; }
+.chart-days { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); margin: 4px 0 8px; }
+.trade-note { flex-basis: 100%; color: var(--dim); overflow-wrap: anywhere; }
+.example-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3); color: #fbbf24; border-radius: 12px; padding: 12px 18px; margin-bottom: 16px; font-size: 14px; }
+.is-example [data-real] { display: none; }
+@media (max-width: 900px) {
+    /* One column: the daily jobs first. */
+    .main-grid { display: flex; flex-direction: column; align-items: stretch; }
+    .col { display: contents; }
+    #price { order: 1; } #positions { order: 2; } #trade { order: 3; } #floors { order: 4; } #ladders { order: 5; } #ask { order: 6; } #results { order: 7; } #trades { order: 8; }
+}
+@media (max-width: 700px) { .score { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .setup-card { padding: 28px 22px; } }
+</style>
+<script src="/site.js"></script>
+<script src="/practice.js" defer></script>
+<script src="/prompts.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav id="nav" aria-label="Main">
+    <div class="nav-inner">
+        <a href="/" class="nav-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect width="24" height="24" rx="6" fill="#0d9488"/>
+                <path d="M5 16 L10 8 L14 12 L19 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="19" cy="6" r="2" fill="#34d399"/>
+            </svg>
+            FloorPricer
+        </a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="/#how-it-works">How It Works</a></li>
+            <li><a href="/#strategies">Strategies</a></li>
+            <li><a href="/learn.html">Learn</a></li>
+            <li><a href="/harness.html">Harness</a></li>
+            <li><a href="/app.html" class="nav-cta" aria-current="page">Open Dashboard</a></li>
+        </ul>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+    </div>
+</nav>
+
+<main id="main">
+<noscript><p style="color:#fff;padding:40px 24px;text-align:center;">The dashboard needs JavaScript turned on.</p></noscript>
+
+<div id="setup-screen" hidden>
+    <div class="setup-card">
+        <h1>Start your practice account</h1>
+        <p>You get $100,000 in practice money. Look up prices wherever you like and type them in. The dashboard keeps your positions, floors and ladders.</p>
+        <div class="setup-notice">
+            Practice money only. This page doesn't connect to a brokerage, can't place an order, and will never ask for a password or an API key.
+        </div>
+        <div id="setup-error" class="error-msg" role="alert" style="margin:0 0 12px;" hidden></div>
+        <button class="btn-connect" type="button" data-act="start">Start With $100,000 Practice Money</button>
+        <button class="btn-sm btn-outline" type="button" data-act="example" style="width:100%;margin-top:10px;">Look Around an Example First</button>
+        <button class="btn-sm btn-outline" type="button" data-act="load" style="width:100%;margin-top:10px;">Load a Saved Copy</button>
+        <p class="setup-link">New to this? <a href="/learn.html">Take the three lessons</a></p>
+    </div>
+</div>
+
+<div id="dashboard" hidden>
+    <div class="example-bar" id="example-bar" hidden>
+        <span><b>This is an example.</b> The stocks and prices are made up, and nothing you do here is saved.</span>
+        <button class="btn-sm btn-green" type="button" data-act="start">Start My Own</button>
+    </div>
+    <div class="dash-head">
+        <h1>Practice Account</h1>
+        <span id="market-status-pill" class="market-pill market-closed"></span>
+        <div class="dash-actions">
+            <button class="btn-sm btn-green" type="button" data-act="copy">Copy for Claude</button>
+            <button class="btn-sm btn-outline" type="button" data-act="undo" id="undo-btn">Undo</button>
+            <button class="btn-sm btn-outline" type="button" data-act="save" data-real>Save a Copy</button>
+            <button class="btn-sm btn-outline" type="button" data-act="load" data-real>Load a Copy</button>
+            <button class="btn-sm btn-outline" type="button" data-act="reset" data-real>Start Over</button>
+        </div>
+    </div>
+    <p class="dash-note" data-real>Saved in this browser only, and some browsers clear it if you stay away, so save a copy now and then. Prompts for Claude are on the <a href="/harness.html">Harness</a> page.</p>
+
+    <div class="stat-bar">
+        <div class="stat-card"><div class="stat-label">Practice Value</div><div class="stat-value" id="stat-equity"></div></div>
+        <div class="stat-card"><div class="stat-label">Practice Cash</div><div class="stat-value" id="stat-cash"></div></div>
+        <div class="stat-card"><div class="stat-label">Open Gain/Loss</div><div class="stat-value" id="stat-pnl"></div></div>
+        <div class="stat-card"><div class="stat-label">vs $100K Start</div><div class="stat-value" id="stat-vs-start"></div></div>
+    </div>
+
+    <div class="panel" id="today">
+        <div class="panel-header"><h2 class="panel-title">What Your Rules Say</h2><span class="sub" id="today-count"></span></div>
+        <div class="panel-body" id="today-body"></div>
+    </div>
+
+    <div class="main-grid">
+        <div class="col">
+            <div class="panel" id="positions">
+                <div class="panel-header"><h2 class="panel-title">Open Positions</h2></div>
+                <div id="positions-body" class="table-wrap"></div>
+            </div>
+            <div class="panel" id="floors">
+                <div class="panel-header"><h2 class="panel-title"><span aria-hidden="true">🏔</span> Trailing Stops</h2></div>
+                <div class="panel-body">
+                    <form class="floor-form" id="floor-form" novalidate>
+                        <div class="two">
+                            <div class="form-row"><label for="f-symbol">Symbol you hold</label><input id="f-symbol" type="text" placeholder="Symbol" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" list="held"></div>
+                            <div class="form-row"><label for="f-pct">Trail % below the high</label><input type="number" inputmode="decimal" id="f-pct" min="1" max="50" step="any" value="10"></div>
+                        </div>
+                        <button class="btn-buy" type="submit">Set Trailing Stop</button>
+                    </form>
+                    <div id="floors-list"></div>
+                </div>
+            </div>
+            <div class="panel" id="results">
+                <div class="panel-header"><h2 class="panel-title">Results and Rules</h2></div>
+                <div class="panel-body" id="results-body"></div>
+            </div>
+            <div class="panel" id="trades">
+                <div class="panel-header">
+                    <h2 class="panel-title">Practice Trades</h2>
+                </div>
+                <div id="trades-body" class="panel-body"></div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="panel" id="price">
+                <div class="panel-header"><h2 class="panel-title">Update Prices</h2></div>
+                <form class="panel-body" id="price-form" novalidate>
+                    <p class="panel-help">Floors and ladders only see the prices you enter here or in a trade.</p>
+                    <div id="price-rows"></div>
+                    <div class="two">
+                        <div class="form-row"><label for="p-symbol">Other symbol</label><input id="p-symbol" type="text" placeholder="Symbol" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" list="held"></div>
+                        <div class="form-row"><label for="p-price">Price now</label><input type="number" inputmode="decimal" id="p-price" placeholder="0.00" min="0.0001" step="any"></div>
+                    </div>
+                    <button class="btn-buy" type="submit">Update Prices</button>
+                </form>
+            </div>
+            <div class="panel" id="trade">
+                <div class="panel-header"><h2 class="panel-title">Record a Practice Trade</h2></div>
+                <form class="panel-body" id="trade-form" novalidate>
+                    <div class="trade-tabs" role="group" aria-label="Buy or sell">
+                        <button class="trade-tab active-buy" type="button" id="tab-buy" data-act="tab" data-side="buy" aria-pressed="true">Buy</button>
+                        <button class="trade-tab" type="button" id="tab-sell" data-act="tab" data-side="sell" aria-pressed="false">Sell</button>
+                    </div>
+                    <div class="form-row"><label for="t-symbol">Symbol</label><input id="t-symbol" type="text" placeholder="Symbol" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" list="held"></div>
+                    <div class="two">
+                        <div class="form-row"><label for="t-qty">Shares</label><input type="number" inputmode="decimal" id="t-qty" placeholder="10" min="0.000001" step="any"></div>
+                        <div class="form-row"><label for="t-price">Price per share</label><input type="number" inputmode="decimal" id="t-price" placeholder="0.00" min="0.0001" step="any"></div>
+                    </div>
+                    <div class="form-row" id="t-floor-row"><label for="t-floor">Floor: trail % (optional)</label><input type="number" inputmode="decimal" id="t-floor" placeholder="10" min="1" max="50" step="any"></div>
+                    <div class="form-row"><label for="t-note">Why? (optional)</label><input type="text" id="t-note" maxlength="200" autocomplete="off" placeholder="One line for the weekly review"></div>
+                    <p class="panel-help" id="t-total" aria-live="polite">Saved in this browser. Nothing is sent to a brokerage.</p>
+                    <button id="trade-btn" class="btn-buy" type="submit">Record Practice Buy</button>
+                </form>
+            </div>
+            <div class="panel" id="ask">
+                <div class="panel-header"><h2 class="panel-title">Ask Claude</h2></div>
+                <form class="panel-body" id="ask-form" novalidate>
+                    <p class="panel-help">Copies the house rules, your question and your whole account in one go. Paste it into any Claude chat.</p>
+                    <div class="form-row"><label for="ask-q">Question</label><select id="ask-q"></select></div>
+                    <div class="form-row" id="ask-own-row" hidden><label for="ask-own">Your question</label><input type="text" id="ask-own" maxlength="500" autocomplete="off"></div>
+                    <button class="btn-buy" type="submit">Copy Question and Account</button>
+                </form>
+            </div>
+            <div class="panel" id="ladders">
+                <div class="panel-header"><h2 class="panel-title"><span aria-hidden="true">🪜</span> Ladder Buys</h2></div>
+                <div class="panel-body">
+                    <form class="floor-form" id="ladder-form" novalidate>
+                        <div class="form-row"><label for="l-symbol">Symbol</label><input id="l-symbol" type="text" placeholder="Symbol" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" list="held"></div>
+                            <div class="two">
+                                <div class="form-row"><label for="l-p1">Step 1 price</label><input type="number" inputmode="decimal" id="l-p1" placeholder="0.00" min="0.0001" step="any"></div>
+                                <div class="form-row"><label for="l-d1">Dollars</label><input type="number" inputmode="decimal" id="l-d1" placeholder="500" min="1" step="any"></div>
+                            </div>
+                            <div class="two">
+                                <div class="form-row"><label for="l-p2">Step 2 price</label><input type="number" inputmode="decimal" id="l-p2" placeholder="0.00" min="0.0001" step="any"></div>
+                                <div class="form-row"><label for="l-d2">Dollars</label><input type="number" inputmode="decimal" id="l-d2" placeholder="500" min="1" step="any"></div>
+                            </div>
+                            <div class="two">
+                                <div class="form-row"><label for="l-p3">Step 3 price</label><input type="number" inputmode="decimal" id="l-p3" placeholder="0.00" min="0.0001" step="any"></div>
+                                <div class="form-row"><label for="l-d3">Dollars</label><input type="number" inputmode="decimal" id="l-d3" placeholder="500" min="1" step="any"></div>
+                            </div>
+                        <button class="btn-buy" type="submit">Plan Ladder</button>
+                    </form>
+                    <div id="ladders-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<datalist id="held"></datalist>
+<input type="file" id="file" accept="application/json,.json" aria-label="Saved copy to load" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-text">FloorPricer &middot; floorpricer.com</div>
+        <ul class="footer-links">
+            <li><a href="/learn.html">Learn</a></li>
+            <li><a href="/harness.html">Harness</a></li>
+            <li><a href="/app.html">Dashboard</a></li>
+            <li><a href="/#risk">Risk</a></li>
+        </ul>
+    </div>
+</footer>
+</body>
+</html>

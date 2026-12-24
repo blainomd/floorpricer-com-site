@@ -1,16 +1,74 @@
 {
   "name": "floorpricer.com",
-  "description": "The price floor for home care: the lowest hourly pay a home caregiver can live on in a county (MIT Living Wage Calculator, one adult), next to what home health and personal care aides earn in that state (BLS OEWS May 2025). Read-only; no forms, accounts or data capture. No investment content.",
+  "description": "FloorPricer teaches three rule-based trading strategies (trailing stop, ladder buy, the Wheel) and gives you a $100,000 practice-money dashboard that works with your own Claude. Not investment advice. No stock picks. It never places an order, connects to a brokerage or asks for keys.",
   "url": "https://floorpricer.com/",
   "llms": "https://floorpricer.com/llms.txt",
   "markdown": "https://floorpricer.com/index.md",
-  "last_checked": "2026-12-01",
-  "publisher_disclosure": "Published by Blaine Warkentine, MD (not a practicing physician). General information; not financial, tax or legal advice. No prices of our own.",
+  "last_checked": "2026-12-24",
+  "publisher_disclosure": "Published by Blaine Warkentine, MD (not a practicing physician). General information; not financial, tax or legal advice.",
   "actions": [
-    {"id": "county", "label": "Find the price floor for a county: open the state's county list on the MIT calculator and read 1 adult, 0 children; compare with the state's aide median", "url": "https://floorpricer.com/#county", "data": "https://floorpricer.com/floor.json", "auth": "none", "uploads_data": false},
-    {"id": "gap", "label": "See the gap between the floor and aide pay in nine example counties", "url": "https://floorpricer.com/#gap", "data": "https://floorpricer.com/floor.json", "auth": "none", "uploads_data": false},
-    {"id": "method", "label": "How the floor is set: eight basic needs plus taxes, 2,080 hours, no savings or retirement", "url": "https://floorpricer.com/#method", "auth": "none", "uploads_data": false},
-    {"id": "ask", "label": "Five questions to ask a home care agency about what the caregiver earns", "url": "https://floorpricer.com/#ask", "auth": "none", "uploads_data": false},
-    {"id": "hire", "label": "Hiring a caregiver yourself: household employer taxes (IRS Publication 926)", "url": "https://floorpricer.com/#hire", "auth": "none", "uploads_data": false}
+    {
+      "id": "simulator",
+      "label": "Try the floor simulator: Pick one of three made-up markets (a crash, a dip that recovers, an overnight drop), drag a trailing stop from 3% to 25% and see where it takes you out",
+      "url": "https://floorpricer.com/#floor-lab",
+      "auth": "none",
+      "uploads_data": false
+    },
+    {
+      "id": "strategies",
+      "label": "Read the three strategies: Trailing stop, ladder buy and the Wheel, step by step, with how each can lose money",
+      "url": "https://floorpricer.com/#strategies",
+      "auth": "none",
+      "uploads_data": false
+    },
+    {
+      "id": "crashes",
+      "label": "See six real crashes with a 15% floor: Daily closing prices: where a 15% trailing stop set at the peak would have got out",
+      "url": "https://floorpricer.com/#scenarios-table",
+      "auth": "none",
+      "uploads_data": false
+    },
+    {
+      "id": "learn",
+      "label": "Take the three lessons: Trailing stops, ladders and the Wheel, and keeping a rule, each with how it can lose money and a practice question",
+      "url": "https://floorpricer.com/learn.html",
+      "auth": "none",
+      "uploads_data": false
+    },
+    {
+      "id": "harness",
+      "label": "Copy the house rules and prompts for Claude: Nine checks and five workflows for a practice account you paste in",
+      "url": "https://floorpricer.com/harness.html",
+      "auth": "none",
+      "uploads_data": false
+    },
+    {
+      "id": "dashboard",
+      "label": "Use the practice dashboard: Record practice trades with a note, set floors, plan ladders, see what your rules say and whether you followed them. Saved in the browser only. Has a made-up example to look around first",
+      "url": "https://floorpricer.com/app.html",
+      "auth": "none",
+      "uploads_data": false
+    },
+    {
+      "id": "today",
+      "label": "See what your rules say: Broken floors, reached ladder steps, old prices and positions with no floor, in one list",
+      "url": "https://floorpricer.com/app.html#today",
+      "auth": "none",
+      "uploads_data": false
+    },
+    {
+      "id": "ask",
+      "label": "Copy a question for Claude: The house rules, one question and the whole practice account in one copy",
+      "url": "https://floorpricer.com/app.html#ask",
+      "auth": "none",
+      "uploads_data": false
+    },
+    {
+      "id": "results",
+      "label": "Review results and rules: Practice value by day, and how many sales followed a broken floor",
+      "url": "https://floorpricer.com/app.html#results",
+      "auth": "none",
+      "uploads_data": false
+    }
   ]
 }

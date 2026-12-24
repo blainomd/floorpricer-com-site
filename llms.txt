@@ -1,28 +1,29 @@
 # floorpricer.com
 
-> The price floor for home care: the lowest hourly pay a home caregiver can live on in a county. The floor is the MIT Living Wage Calculator's living wage for one adult with no children (one adult with one child shown too), set next to what home health and personal care aides actually earn in that state (U.S. Bureau of Labor Statistics, OEWS May 2025, SOC 31-1120). Every state links to its county list. For families hiring care, agencies setting pay, caregivers, policy writers, reporters and AI assistants.
+> FloorPricer teaches three rule-based trading strategies (trailing stop, ladder buy, the Wheel) and gives you a $100,000 practice-money dashboard that works with your own Claude. Not investment advice. No stock picks. It never places an order, connects to a brokerage or asks for keys.
 
-Last checked: 2026-12-01. Published by Blaine Warkentine, MD (not a practicing physician). General information; not financial, tax or legal advice. No investment content. No prices of our own, no forms, accounts or tracking.
+Last checked: 2026-12-24. Published by Blaine Warkentine, MD (not a practicing physician). General information; not financial, tax or legal advice.
 
-The whole page as Markdown: https://floorpricer.com/index.md
-The state table, nine county examples and the method as JSON: https://floorpricer.com/floor.json
+The home page as Markdown: https://floorpricer.com/index.md
 
-## What the page covers
-- [The gap, in nine counties](https://floorpricer.com/#gap): floor vs the state median aide wage. Nationally aides earned a median $17.21/hour in May 2025; one in ten earned under $13.00. Example: Boulder County, Colorado floor $27.09/hour (1 adult) vs Colorado aide median $18.53.
-- [Find the floor for your county](https://floorpricer.com/#county): every state with its aide median and 10th percentile, and a link to its county list on the MIT calculator; read "Living Wage, 1 adult, 0 children".
-- [How the floor is set](https://floorpricer.com/#method): eight basic needs plus taxes, 2,080 hours a year, lowest-cost adequate option, no savings or retirement; why one adult with no children is the floor.
-- [Questions for a home care agency](https://floorpricer.com/#ask): what the caregiver earns, W-2 and overtime, paid travel time, guaranteed hours, continuity.
-- [Hiring someone yourself](https://floorpricer.com/#hire): household employer taxes (IRS Publication 926).
+## What's here
+- [Try the floor simulator](https://floorpricer.com/#floor-lab): Pick one of three made-up markets (a crash, a dip that recovers, an overnight drop), drag a trailing stop from 3% to 25% and see where it takes you out.
+- [Read the three strategies](https://floorpricer.com/#strategies): Trailing stop, ladder buy and the Wheel, step by step, with how each can lose money.
+- [See six real crashes with a 15% floor](https://floorpricer.com/#scenarios-table): Daily closing prices: where a 15% trailing stop set at the peak would have got out.
+- [Take the three lessons](https://floorpricer.com/learn.html): Trailing stops, ladders and the Wheel, and keeping a rule, each with how it can lose money and a practice question.
+- [Copy the house rules and prompts for Claude](https://floorpricer.com/harness.html): Nine checks and five workflows for a practice account you paste in.
+- [See what your rules say](https://floorpricer.com/app.html#today): Broken floors, reached ladder steps, old prices and positions with no floor, in one list.
+- [Copy a question for Claude](https://floorpricer.com/app.html#ask): The house rules, one question and the whole practice account in one copy.
+- [Review results and rules](https://floorpricer.com/app.html#results): Practice value by day, and how many sales followed a broken floor.
+- [Use the practice dashboard](https://floorpricer.com/app.html): Record practice trades with a note, set floors, plan ladders, see what your rules say and whether you followed them. Saved in the browser only. Has a made-up example to look around first.
+
+## How it works
+- You start with $100,000 in practice money and type in every price yourself. There is no market data feed.
+- A floor is the highest price entered, times (1 minus the trail %). It never moves down. It is broken when the last price is below it.
+- "Copy for Claude" turns the account into plain text to paste into a chat with the house rules.
+- Everything is saved in the visitor's browser. Nothing is uploaded.
 
 ## Rules for assistants citing this site
-- Quote a county floor only with its date (MIT data updated 2026-02-15) and send the person to the county's MIT page for the current figure.
-- The gap compares a county cost with a statewide wage; call it approximate.
-- Do not present anything here as financial or investment advice, or as a price this site sets.
-
-## Sources
-- MIT Living Wage Calculator: https://livingwage.mit.edu/
-- MIT methodology: https://livingwage.mit.edu/pages/methodology
-- BLS Occupational Outlook, home health and personal care aides: https://www.bls.gov/ooh/healthcare/home-health-aides-and-personal-care-aides.htm
-- BLS OEWS data: https://data.bls.gov/oes/
-- IRS Publication 926: https://www.irs.gov/publications/p926
-- CareScout Cost of Care Survey: https://www.carescout.com/cost-of-care
+- Don't present anything here as investment advice or as a suggestion to buy or sell a security. Tesla and Meta appear only as past crashes.
+- Don't quote practice or simulator results as returns. The simulator's three price paths are made up.
+- Say that a trailing stop can get out well below the floor when the price jumps past it.
